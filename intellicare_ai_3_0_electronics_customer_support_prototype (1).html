@@ -1,0 +1,3748 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IntelliCare AI 3.0 – The Future of Intelligent Customer Support</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#030712',
+            midnight: '#070d1f',
+            electric: '#3b82f6',
+            neon: '#00d4ff',
+            violetglow: '#8b5cf6',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+    body {
+      background-color: #030712;
+      color: #f8fafc;
+      font-family: 'Inter', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #030712; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+
+    /* Glassmorphism */
+    .glass {
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+    .glass-strong {
+      background: rgba(9, 14, 28, 0.82);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(59, 130, 246, 0.22);
+    }
+    .neon-border {
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 0 28px rgba(59, 130, 246, 0.16);
+    }
+    .neon-btn {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      box-shadow: 0 0 24px rgba(59, 130, 246, 0.42);
+      transition: all 0.25s ease;
+    }
+    .neon-btn:hover {
+      box-shadow: 0 0 36px rgba(56, 189, 248, 0.65);
+      transform: translateY(-2px);
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 0%, #7dd3fc 48%, #a78bfa 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-glow {
+      background: radial-gradient(circle at 50% 25%, rgba(59, 130, 246, 0.22), rgba(124, 58, 237, 0.12) 38%, transparent 70%);
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+    @keyframes floatAlt {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(10px); }
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.92); opacity: 0.7; }
+      70% { transform: scale(1.16); opacity: 0; }
+      100% { transform: scale(1.16); opacity: 0; }
+    }
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-float { animation: floatSlow 5.5s ease-in-out infinite; }
+    .animate-float-alt { animation: floatAlt 6.5s ease-in-out infinite; }
+    .animate-pulse-ring { animation: pulseRing 3s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+    .animate-spin-slow { animation: spinSlow 24s linear infinite; }
+
+    /* Typing dots */
+    .typing-dot {
+      width: 7px; height: 7px; border-radius: 9999px; background: #38bdf8;
+      animation: typingBounce 1.3s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes typingBounce {
+      0%, 80%, 100% { transform: scale(0.6); opacity: 0.45; }
+      40% { transform: scale(1.15); opacity: 1; }
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Product card hover */
+    .product-card {
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 18px 40px -15px rgba(37, 99, 235, 0.35);
+    }
+    .product-card img {
+      transition: transform 0.55s ease;
+    }
+    .product-card:hover img {
+      transform: scale(1.07);
+    }
+
+    /* Chat markdown styling */
+    .chat-prose p { margin-bottom: 0.5rem; }
+    .chat-prose p:last-child { margin-bottom: 0; }
+    .chat-prose h2, .chat-prose h3 {
+      font-family: 'Space Grotesk', 'Inter', sans-serif;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0.6rem 0 0.25rem;
+    }
+    .chat-prose h2 { font-size: 1rem; }
+    .chat-prose h3 { font-size: 0.92rem; color: #7dd3fc; }
+    .chat-prose ul, .chat-prose ol { margin: 0.45rem 0 0.45rem 1.2rem; }
+    .chat-prose ul { list-style-type: disc; }
+    .chat-prose ol { list-style-type: decimal; }
+    .chat-prose li { margin-bottom: 0.2rem; }
+    .chat-prose code {
+      background: rgba(59, 130, 246, 0.18);
+      color: #7dd3fc;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.3rem;
+      font-size: 0.85em;
+    }
+
+    /* ===== Bold Letters Mode ===== */
+    html.bold-text body,
+    html.bold-text p,
+    html.bold-text span,
+    html.bold-text a,
+    html.bold-text button,
+    html.bold-text input,
+    html.bold-text textarea,
+    html.bold-text select,
+    html.bold-text li,
+    html.bold-text label,
+    html.bold-text div {
+      font-weight: 700 !important;
+      letter-spacing: 0.01em;
+    }
+    html.bold-text h1,
+    html.bold-text h2,
+    html.bold-text h3,
+    html.bold-text h4 {
+      font-weight: 900 !important;
+    }
+
+    /* ===== Light Theme Overrides ===== */
+    html.light-theme {
+      color-scheme: light;
+    }
+    html.light-theme body {
+      background-color: #f1f5f9 !important;
+      color: #0f172a !important;
+    }
+    html.light-theme #navbar {
+      background: rgba(255, 255, 255, 0.88) !important;
+      border-bottom-color: rgba(15, 23, 42, 0.08) !important;
+    }
+    html.light-theme #mobileMenu {
+      background: rgba(255, 255, 255, 0.97) !important;
+      border-top-color: rgba(15, 23, 42, 0.08) !important;
+    }
+    html.light-theme .glass {
+      background: rgba(255, 255, 255, 0.84) !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+      box-shadow: 0 8px 24px -10px rgba(15, 23, 42, 0.08);
+    }
+    html.light-theme .glass-strong {
+      background: rgba(255, 255, 255, 0.94) !important;
+      border-color: rgba(37, 99, 235, 0.22) !important;
+      box-shadow: 0 12px 32px -12px rgba(37, 99, 235, 0.14);
+    }
+    html.light-theme .bg-obsidian,
+    html.light-theme .bg-obsidian\/70,
+    html.light-theme .bg-obsidian\/80,
+    html.light-theme .bg-obsidian\/90,
+    html.light-theme .bg-obsidian\/40,
+    html.light-theme .bg-midnight,
+    html.light-theme .bg-midnight\/80 {
+      background-color: #e2e8f0 !important;
+    }
+    html.light-theme #chatDrawer {
+      background-color: #ffffff !important;
+    }
+    html.light-theme .bg-slate-900,
+    html.light-theme .bg-slate-900\/90,
+    html.light-theme .bg-slate-900\/75,
+    html.light-theme .bg-slate-900\/70,
+    html.light-theme .bg-slate-900\/65,
+    html.light-theme .bg-slate-900\/60,
+    html.light-theme .bg-slate-900\/40,
+    html.light-theme .bg-slate-950,
+    html.light-theme .bg-slate-800,
+    html.light-theme .bg-slate-800\/80,
+    html.light-theme .bg-black\/35 {
+      background-color: #f8fafc !important;
+      border-color: rgba(15, 23, 42, 0.12) !important;
+    }
+    html.light-theme .text-white {
+      color: #0f172a !important;
+    }
+    html.light-theme .neon-btn,
+    html.light-theme .neon-btn span,
+    html.light-theme .neon-btn i,
+    html.light-theme .bg-gradient-to-br.from-blue-600.to-purple-600,
+    html.light-theme .bg-gradient-to-br.from-blue-600.to-purple-600 *,
+    html.light-theme .bg-gradient-to-br.from-blue-500.to-purple-600 i,
+    html.light-theme .bg-gradient-to-br.from-blue-500.via-cyan-400.to-purple-600 i,
+    html.light-theme .bg-gradient-to-br.from-blue-600.to-cyan-500 i,
+    html.light-theme .bg-gradient-to-br.from-indigo-600.to-purple-600 i,
+    html.light-theme .bg-gradient-to-br.from-cyan-500.to-blue-600 i {
+      color: #ffffff !important;
+    }
+    html.light-theme .text-slate-100,
+    html.light-theme .text-slate-200,
+    html.light-theme .text-slate-300,
+    html.light-theme .text-slate-300\/90 {
+      color: #1e293b !important;
+    }
+    html.light-theme .text-slate-400,
+    html.light-theme .text-slate-500 {
+      color: #475569 !important;
+    }
+    html.light-theme .text-sky-300,
+    html.light-theme .text-sky-200 {
+      color: #0369a1 !important;
+    }
+    html.light-theme .text-purple-300,
+    html.light-theme .text-purple-200 {
+      color: #6d28d9 !important;
+    }
+    html.light-theme .text-emerald-300,
+    html.light-theme .text-emerald-200 {
+      color: #047857 !important;
+    }
+    html.light-theme .text-amber-300 {
+      color: #b45309 !important;
+    }
+    html.light-theme .text-rose-300,
+    html.light-theme .text-rose-200 {
+      color: #be123c !important;
+    }
+    html.light-theme .gradient-text {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0284c7 50%, #7c3aed 100%) !important;
+      -webkit-background-clip: text !important;
+      -webkit-text-fill-color: transparent !important;
+    }
+    html.light-theme .border-white\/10,
+    html.light-theme .border-white\/5 {
+      border-color: rgba(15, 23, 42, 0.1) !important;
+    }
+    html.light-theme input,
+    html.light-theme textarea,
+    html.light-theme select {
+      background-color: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    html.light-theme #particleCanvas {
+      opacity: 0.25;
+    }
+
+    /* Toggle Switch Styling */
+    .ic-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      width: 44px;
+      height: 24px;
+      border-radius: 9999px;
+      background: #334155;
+      transition: background 0.25s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .ic-switch.active {
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+    }
+    .ic-switch-knob {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #ffffff;
+      transform: translateX(3px);
+      transition: transform 0.25s ease;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    }
+    .ic-switch.active .ic-switch-knob {
+      transform: translateX(23px);
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-slate-100 antialiased selection:bg-blue-500/30 selection:text-sky-200">
+
+  <!-- Animated Constellation Particle Canvas -->
+  <canvas id="particleCanvas" class="fixed inset-0 -z-10 pointer-events-none opacity-65"></canvas>
+
+  <!-- Background Ambient Gradients -->
+  <div class="fixed inset-0 -z-20 pointer-events-none overflow-hidden">
+    <div class="absolute -top-40 -left-32 w-[520px] h-[520px] rounded-full bg-blue-600/15 blur-[140px]"></div>
+    <div class="absolute top-1/3 -right-32 w-[480px] h-[480px] rounded-full bg-purple-600/15 blur-[140px]"></div>
+    <div class="absolute bottom-0 left-1/3 w-[520px] h-[360px] rounded-full bg-cyan-500/10 blur-[140px]"></div>
+  </div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 border-b border-white/5 bg-obsidian/75 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand -->
+      <a href="#home" class="flex items-center gap-2.5 group">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 via-cyan-400 to-purple-600 p-[1px] shadow-lg shadow-blue-500/25">
+          <div class="w-full h-full rounded-[11px] bg-obsidian flex items-center justify-center">
+            <i data-lucide="cpu" class="w-5 h-5 text-sky-400 group-hover:scale-110 transition-transform"></i>
+          </div>
+        </div>
+        <div class="leading-tight">
+          <span class="font-display font-bold text-lg tracking-tight text-white">IntelliCare <span class="text-sky-400">AI</span></span>
+          <span class="ml-1 text-[10px] font-semibold uppercase tracking-widest px-1.5 py-0.5 rounded bg-blue-500/15 text-sky-300 border border-sky-400/25 align-middle">3.0</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-0.5 text-[13px] font-medium text-slate-300">
+        <a href="#home" class="nav-link px-2.5 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Home</a>
+        <a href="#products" class="nav-link px-2.5 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Products</a>
+        <a href="#ai-assistant" class="nav-link px-2.5 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">AI Assistant</a>
+        <a href="#complaints" class="nav-link px-2.5 py-2 rounded-lg hover:text-sky-300 hover:bg-sky-500/10 transition">Complaints</a>
+        <a href="#complaint-status" class="nav-link px-2.5 py-2 rounded-lg hover:text-sky-300 hover:bg-sky-500/10 transition">Complaint Status</a>
+        <a href="#history" class="nav-link px-2.5 py-2 rounded-lg hover:text-purple-300 hover:bg-purple-500/10 transition">History</a>
+        <a href="#features" class="nav-link px-2.5 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Features</a>
+        <a href="#feedback" class="nav-link px-2.5 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Feedback</a>
+        <a href="#contact" class="nav-link px-2.5 py-2 rounded-lg hover:text-white hover:bg-white/5 transition">Contact</a>
+      </nav>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2">
+        <!-- Settings Button -->
+        <button onclick="openSettingsModal('display')" title="Settings (Theme, Bold, Magnifier, API)" class="p-2 rounded-xl glass hover:border-sky-400/40 text-slate-300 hover:text-sky-300 transition">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Profile Dropdown Wrapper -->
+        <div class="relative" id="profileMenuWrapper">
+          <button onclick="toggleProfileDropdown()" title="Account & Profile" class="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-xl glass hover:border-sky-400/45 transition">
+            <div id="navProfileAvatar" class="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-xs font-bold text-white shadow">
+              A
+            </div>
+            <span id="navProfileLabel" class="hidden md:inline text-xs font-semibold text-slate-200 max-w-[90px] truncate">Profile</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+          </button>
+
+          <!-- Profile Dropdown Menu -->
+          <div id="profileDropdown" class="hidden absolute right-0 mt-2 w-56 glass-strong rounded-2xl border border-sky-400/25 shadow-2xl p-2 z-50">
+            <div id="profileDropdownHeader" class="px-3 py-2.5 border-b border-white/10 mb-1.5">
+              <div id="dropUserName" class="text-xs font-bold text-white truncate">User</div>
+              <div id="dropUserEmail" class="text-[11px] text-slate-400 truncate mt-0.5">user@intellicare-nexus.in</div>
+            </div>
+            <button onclick="openAccountModal()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-white/10 text-xs font-medium text-slate-200 flex items-center gap-2.5 transition">
+              <i data-lucide="user-circle-2" class="w-4 h-4 text-sky-400"></i>
+              Account Details
+            </button>
+
+            <div class="my-1 border-t border-white/10"></div>
+            <button id="profileSignOutBtn" onclick="handleProfileAuthAction()" class="w-full text-left px-3 py-2 rounded-xl hover:bg-rose-500/15 text-xs font-semibold text-rose-300 flex items-center gap-2.5 transition">
+              <i data-lucide="log-out" class="w-4 h-4"></i>
+              <span id="profileAuthBtnText">Sign Out</span>
+            </button>
+          </div>
+        </div>
+
+        <button onclick="startChatting()" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-white neon-btn">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          Start Chatting
+        </button>
+        <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-lg glass text-slate-200 hover:text-white" aria-label="Toggle Menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-obsidian/95 backdrop-blur-2xl px-4 py-4 space-y-1">
+      <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5">Home</a>
+      <a href="#products" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5">Products</a>
+      <a href="#ai-assistant" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5">AI Assistant</a>
+      <a href="#complaints" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sky-300 hover:bg-sky-500/10 font-medium">Complaints</a>
+      <a href="#complaint-status" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sky-300 hover:bg-sky-500/10 font-medium">Complaint Status</a>
+      <a href="#history" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-purple-300 hover:bg-purple-500/10 font-medium">History</a>
+      <a href="#features" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5">Features</a>
+      <a href="#how-it-works" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5">How It Works</a>
+      <a href="#feedback" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5">Feedback</a>
+      <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5">About</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-slate-200 hover:bg-white/5">Contact</a>
+      <button onclick="toggleMobileMenu(); startChatting();" class="w-full mt-2 py-2.5 rounded-xl text-sm font-semibold text-white neon-btn">
+        Start Chatting
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="home" class="relative pt-28 pb-20 lg:pt-36 lg:pb-28 hero-glow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full glass border border-sky-400/30 text-xs font-medium text-sky-300">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span>
+            </span>
+            v3.0 &bull; Dec 2026 Release &bull; Intelligent Electronics Support
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] text-white">
+            MEET THE FUTURE OF <span class="gradient-text">SMART CUSTOMER SUPPORT</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-slate-300/90 max-w-2xl leading-relaxed">
+            IntelliCare AI 3.0 &ndash; Your Intelligent Assistant for Every Technology Need. Diagnose devices, compare electronics, and resolve technical issues in real time with context-aware AI memory.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-1">
+            <button onclick="startChatting()" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-white neon-btn">
+              <i data-lucide="message-square-code" class="w-5 h-5"></i>
+              Start Chatting
+            </button>
+            <a href="#features" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-xl font-semibold text-slate-100 glass hover:border-sky-400/45 hover:bg-white/5 transition">
+              <i data-lucide="compass" class="w-5 h-5 text-sky-400"></i>
+              Explore Features
+            </a>
+          </div>
+
+          <!-- Supported Devices Strip -->
+          <div class="pt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="smartphone" class="w-3.5 h-3.5 text-sky-400"></i> Smartphones</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="laptop" class="w-3.5 h-3.5 text-purple-400"></i> Laptops</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="watch" class="w-3.5 h-3.5 text-cyan-400"></i> Smartwatches</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="headphones" class="w-3.5 h-3.5 text-indigo-400"></i> Audio</span>
+            <span class="inline-flex items-center gap-1.5"><i data-lucide="tv" class="w-3.5 h-3.5 text-sky-400"></i> Smart TVs &amp; More</span>
+          </div>
+        </div>
+
+        <!-- Right Visual: Futuristic AI Core + Floating Electronics -->
+        <div class="lg:col-span-5 relative flex items-center justify-center min-h-[380px] sm:min-h-[430px]">
+          <div class="relative w-72 h-72 sm:w-80 sm:h-80 flex items-center justify-center">
+            <div class="absolute inset-0 rounded-full border border-sky-400/20 animate-spin-slow"></div>
+            <div class="absolute inset-4 rounded-full border border-dashed border-purple-400/30 animate-spin-slow" style="animation-direction: reverse; animation-duration: 18s;"></div>
+            <div class="absolute inset-10 rounded-full bg-gradient-to-tr from-blue-600/25 via-cyan-400/15 to-purple-600/25 blur-2xl"></div>
+            <div class="absolute inset-12 rounded-full border border-sky-400/40 animate-pulse-ring"></div>
+
+            <!-- AI Core Center -->
+            <div class="relative z-10 w-40 h-40 rounded-3xl glass-strong neon-border flex flex-col items-center justify-center text-center p-4 animate-float">
+              <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/40 mb-2.5">
+                <i data-lucide="bot" class="w-8 h-8 text-white"></i>
+              </div>
+              <span class="font-display font-bold text-sm text-white">IntelliCare Core</span>
+              <span class="text-[11px] text-sky-300 font-medium mt-0.5">AI 3.0 &bull; Dec 2026</span>
+            </div>
+
+            <!-- Floating Gadget Cards -->
+            <div class="absolute -top-4 -left-6 sm:-left-10 glass px-3.5 py-2.5 rounded-2xl flex items-center gap-2.5 shadow-xl animate-float-alt border border-sky-400/25">
+              <div class="w-8 h-8 rounded-lg bg-blue-500/20 flex items-center justify-center text-sky-400">
+                <i data-lucide="smartphone" class="w-4 h-4"></i>
+              </div>
+              <div class="text-xs">
+                <div class="font-semibold text-white">Smartphone Diagnostics</div>
+                <div class="text-slate-400 text-[10px]">Battery &bull; OS &bull; Charging</div>
+              </div>
+            </div>
+
+            <div class="absolute -top-2 -right-4 sm:-right-8 glass px-3.5 py-2.5 rounded-2xl flex items-center gap-2.5 shadow-xl animate-float border border-purple-400/25" style="animation-delay: 0.9s;">
+              <div class="w-8 h-8 rounded-lg bg-purple-500/20 flex items-center justify-center text-purple-300">
+                <i data-lucide="laptop" class="w-4 h-4"></i>
+              </div>
+              <div class="text-xs">
+                <div class="font-semibold text-white">Laptop Advisor</div>
+                <div class="text-slate-400 text-[10px]">Specs &bull; Benchmarks</div>
+              </div>
+            </div>
+
+            <div class="absolute -bottom-3 -left-4 sm:-left-10 glass px-3.5 py-2.5 rounded-2xl flex items-center gap-2.5 shadow-xl animate-float border border-cyan-400/25" style="animation-delay: 1.5s;">
+              <div class="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center text-cyan-300">
+                <i data-lucide="headphones" class="w-4 h-4"></i>
+              </div>
+              <div class="text-xs">
+                <div class="font-semibold text-white">Audio &amp; ANC Fix</div>
+                <div class="text-slate-400 text-[10px]">Bluetooth &bull; Pairing</div>
+              </div>
+            </div>
+
+            <div class="absolute -bottom-5 -right-4 sm:-right-8 glass px-3.5 py-2.5 rounded-2xl flex items-center gap-2.5 shadow-xl animate-float-alt border border-indigo-400/25" style="animation-delay: 0.4s;">
+              <div class="w-8 h-8 rounded-lg bg-indigo-500/20 flex items-center justify-center text-indigo-300">
+                <i data-lucide="watch" class="w-4 h-4"></i>
+              </div>
+              <div class="text-xs">
+                <div class="font-semibold text-white">Wearable Sync</div>
+                <div class="text-slate-400 text-[10px]">Sensors &bull; Setup</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Real-Time Session Telemetry -->
+      <div class="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+        <div class="glass rounded-2xl p-5 border border-white/10">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+            <span>AI Engine Mode</span>
+            <i data-lucide="activity" class="w-4 h-4 text-emerald-400"></i>
+          </div>
+          <div id="statEngineMode" class="font-display text-lg font-bold text-white truncate">Gemini API Direct</div>
+          <div class="text-[11px] text-sky-400 mt-1">Knowledge Base: Dec 2026</div>
+        </div>
+
+        <div class="glass rounded-2xl p-5 border border-white/10">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+            <span>Session Messages</span>
+            <i data-lucide="message-circle" class="w-4 h-4 text-sky-400"></i>
+          </div>
+          <div id="statMessages" class="font-display text-2xl font-bold text-white">0</div>
+          <div class="text-[11px] text-slate-400 mt-1">Live count in this session</div>
+        </div>
+
+        <div class="glass rounded-2xl p-5 border border-white/10">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+            <span>Avg Response Latency</span>
+            <i data-lucide="zap" class="w-4 h-4 text-purple-400"></i>
+          </div>
+          <div id="statLatency" class="font-display text-2xl font-bold text-white">&mdash;</div>
+          <div class="text-[11px] text-slate-400 mt-1">Measured from real API calls</div>
+        </div>
+
+        <div class="glass rounded-2xl p-5 border border-white/10">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+            <span>Session Helpful Rate</span>
+            <i data-lucide="thumbs-up" class="w-4 h-4 text-cyan-400"></i>
+          </div>
+          <div id="statHelpful" class="font-display text-2xl font-bold text-white">&mdash;</div>
+          <div class="text-[11px] text-slate-400 mt-1">Based on your thumbs votes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ELECTRONICS & GADGET SHOWCASE ================= -->
+  <section id="products" class="py-20 lg:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-sky-400">Electronics &amp; Gadget Showcase</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+            Instant AI Support Across <span class="gradient-text">10 Tech Categories</span>
+          </h2>
+          <p class="text-slate-400 mt-3 max-w-2xl">
+            Select any product category and click <strong class="text-sky-300">Ask AI</strong> to launch the assistant pre-loaded with specialized device context.
+          </p>
+        </div>
+        <div class="text-xs text-slate-400 glass px-4 py-2 rounded-full self-start md:self-auto">
+          10 Categories Ready &bull; Context-Aware Routing
+        </div>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= INTELLIGENT AI CHATBOT SECTION ================= -->
+  <section id="ai-assistant" class="py-20 lg:py-24 relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <span class="text-xs font-semibold uppercase tracking-widest text-sky-400">Live AI Assistant</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Talk to <span class="gradient-text">IntelliCare AI 3.0</span>
+        </h2>
+        <p class="text-slate-400 mt-3">
+          Connected directly to Gemini API with Hindsight memory support (and configurable Flask <code class="text-sky-300 bg-blue-500/15 px-1.5 py-0.5 rounded text-xs">POST /api/chat</code> in Settings).
+        </p>
+      </div>
+
+      <!-- Main Chat Container -->
+      <div class="glass-strong rounded-3xl neon-border overflow-hidden reveal">
+        <!-- Chat Header -->
+        <div class="px-5 sm:px-6 py-4 border-b border-white/10 bg-white/[0.02] flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="relative">
+              <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-blue-500 via-cyan-400 to-purple-600 flex items-center justify-center shadow-lg shadow-blue-500/30">
+                <i data-lucide="bot" class="w-6 h-6 text-white"></i>
+              </div>
+              <span class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-obsidian"></span>
+            </div>
+            <div>
+              <div class="flex items-center gap-2">
+                <h3 class="font-display font-bold text-white text-base">IntelliCare AI 3.0</h3>
+                <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/25">Online</span>
+              </div>
+              <p class="text-xs text-slate-400">Live Dec 2026 &bull; <span id="hindsightStatusBadge" class="text-purple-300 font-semibold">Hindsight Memory: Ready</span> &bull; <span id="activeEndpointLabel" class="text-sky-300">Gemini Direct Mode</span></p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 flex-wrap">
+            <!-- Live AI Credits Pill -->
+            <div id="mainCreditsPill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-xs font-semibold text-emerald-300" title="Daily AI Assistant Credits (Resets every day)">
+              <i data-lucide="coins" class="w-3.5 h-3.5"></i>
+              <span id="mainCreditsText">Credits: 10 / 10</span>
+            </div>
+            <div id="activeCategoryPill" class="hidden items-center gap-1.5 px-3 py-1 rounded-full bg-blue-500/20 border border-sky-400/35 text-xs text-sky-200">
+              <i data-lucide="tag" class="w-3.5 h-3.5"></i>
+              <span id="activeCategoryText"></span>
+              <button onclick="clearCategoryContext()" class="ml-1 hover:text-white" title="Clear category">&times;</button>
+            </div>
+            <button onclick="openSettingsModal('backend')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass hover:border-sky-400/40 text-xs text-slate-300 hover:text-white transition">
+              <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-sky-400"></i>
+              Backend Settings
+            </button>
+            <button onclick="clearConversation()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl glass hover:border-rose-400/40 text-xs text-slate-300 hover:text-rose-300 transition">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              Clear Chat
+            </button>
+          </div>
+        </div>
+
+        <!-- Suggested Questions Bar -->
+        <div class="px-5 sm:px-6 py-3 border-b border-white/5 bg-obsidian/40 flex items-center gap-2 overflow-x-auto">
+          <span class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold shrink-0">Try asking:</span>
+          <button onclick="useSuggestedPrompt('Help me choose a laptop.')" class="shrink-0 text-xs px-3 py-1.5 rounded-full glass hover:border-sky-400/45 text-slate-300 hover:text-white transition">Help me choose a laptop.</button>
+          <button onclick="useSuggestedPrompt('My smartphone is not charging.')" class="shrink-0 text-xs px-3 py-1.5 rounded-full glass hover:border-sky-400/45 text-slate-300 hover:text-white transition">My smartphone is not charging.</button>
+          <button onclick="useSuggestedPrompt('Explain smartwatch features.')" class="shrink-0 text-xs px-3 py-1.5 rounded-full glass hover:border-sky-400/45 text-slate-300 hover:text-white transition">Explain smartwatch features.</button>
+          <button onclick="useSuggestedPrompt('Help me troubleshoot my headphones.')" class="shrink-0 text-xs px-3 py-1.5 rounded-full glass hover:border-sky-400/45 text-slate-300 hover:text-white transition">Help me troubleshoot my headphones.</button>
+          <button onclick="useSuggestedPrompt('Recommend a suitable computer accessory.')" class="shrink-0 text-xs px-3 py-1.5 rounded-full glass hover:border-sky-400/45 text-slate-300 hover:text-white transition">Recommend a suitable computer accessory.</button>
+        </div>
+
+        <!-- Messages Viewport -->
+        <div id="mainChatMessages" class="h-[440px] overflow-y-auto p-5 sm:p-6 space-y-4">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Input Area with Voice Note (Telugu, Hindi, English) -->
+        <div class="p-4 sm:p-5 border-t border-white/10 bg-obsidian/70 space-y-2.5">
+          <!-- Credits Warning / Limit Reached Banner -->
+          <div id="mainCreditBanner" class="hidden rounded-xl px-3.5 py-2.5 text-xs flex items-center justify-between gap-2 border">
+            <div class="flex items-center gap-2">
+              <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+              <span id="mainCreditBannerText"></span>
+            </div>
+          </div>
+
+          <!-- Voice Note Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+              <span class="text-slate-400 inline-flex items-center gap-1">
+                <i data-lucide="mic" class="w-3.5 h-3.5 text-sky-400"></i>
+                Voice Language:
+              </span>
+              <select id="voiceLangSelect" onchange="syncVoiceLang(this.value)" class="rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1 text-xs text-sky-300 font-semibold outline-none focus:border-sky-400">
+                <option value="en-IN">English (IN)</option>
+                <option value="te-IN">తెలుగు (Telugu)</option>
+                <option value="hi-IN">हिन्दी (Hindi)</option>
+              </select>
+            </div>
+            <div id="mainVoiceStatus" class="hidden items-center gap-2 text-rose-300 font-semibold">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-rose-500"></span>
+              </span>
+              <span id="mainVoiceStatusText">Listening...</span>
+            </div>
+          </div>
+
+          <div class="flex items-end gap-2.5">
+            <div class="flex-1 relative">
+              <textarea
+                id="mainChatInput"
+                rows="1"
+                placeholder="Type or click Mic to speak in English, తెలుగు, or हिन्दी... (Enter to send)"
+                class="w-full resize-none rounded-2xl bg-slate-900/90 border border-slate-700/80 focus:border-sky-400 focus:ring-2 focus:ring-sky-400/20 outline-none px-4 py-3 text-sm text-white placeholder-slate-500 max-h-36"
+              ></textarea>
+            </div>
+            <button
+              id="mainMicBtn"
+              type="button"
+              onclick="toggleVoiceInput('main')"
+              title="Voice Note (English / Telugu / Hindi)"
+              class="h-11 w-11 rounded-2xl glass border border-sky-400/35 hover:border-sky-400 text-sky-300 hover:text-white inline-flex items-center justify-center shrink-0 transition"
+            >
+              <i data-lucide="mic" class="w-5 h-5"></i>
+            </button>
+            <button
+              id="mainSendBtn"
+              onclick="handleSend('main')"
+              class="h-11 px-5 rounded-2xl neon-btn text-white font-semibold text-sm inline-flex items-center gap-2 shrink-0 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              <span>Send</span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMPLAINTS SUBMISSION SECTION ================= -->
+  <section id="complaints" class="py-20 lg:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-sky-400">24/7 Support Desk</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+            Register a <span class="gradient-text">Complaint</span>
+          </h2>
+          <p class="text-slate-400 mt-3 max-w-2xl">
+            Submit your device or service complaint to receive an instant Tracking ID, guaranteed SLA completion date, and live day-to-day progress updates.
+          </p>
+        </div>
+        <a href="#complaint-status" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl glass hover:border-sky-400/45 text-xs font-semibold text-sky-300 hover:text-white transition self-start md:self-auto">
+          <i data-lucide="radar" class="w-4 h-4"></i>
+          Track Existing Complaint
+        </a>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 reveal">
+        <!-- Complaint Form -->
+        <div class="lg:col-span-7 glass-strong rounded-3xl p-6 sm:p-8 border border-sky-400/20 neon-border">
+          <h3 class="font-display text-xl font-bold text-white mb-5 flex items-center gap-2">
+            <i data-lucide="file-warning" class="w-5 h-5 text-sky-400"></i>
+            New Complaint Ticket
+          </h3>
+          <form id="complaintForm" class="space-y-4" novalidate>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Full Name *</label>
+                <input id="compName" type="text" required placeholder="Enter your name" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 outline-none px-4 py-2.5 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Phone or Email *</label>
+                <input id="compContact" type="text" required placeholder="Email or mobile number" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 outline-none px-4 py-2.5 text-sm text-white" />
+              </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Product Category *</label>
+                <select id="compCategory" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 outline-none px-4 py-2.5 text-sm text-white">
+                  <option value="Smartphones">Smartphones</option>
+                  <option value="Laptops">Laptops</option>
+                  <option value="Smart TVs">Smart TVs</option>
+                  <option value="Headphones">Headphones</option>
+                  <option value="Smartwatches">Smartwatches</option>
+                  <option value="Digital Cameras">Digital Cameras</option>
+                  <option value="Gaming Accessories">Gaming Accessories</option>
+                  <option value="Tablets">Tablets</option>
+                  <option value="Home Appliances">Home Appliances</option>
+                  <option value="Computer Accessories">Computer Accessories</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Device Model / Brand *</label>
+                <input id="compModel" type="text" required placeholder="e.g., Moto Edge 50, MacBook Air, Sony ANC" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 outline-none px-4 py-2.5 text-sm text-white" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Describe Your Complaint *</label>
+              <textarea id="compIssue" rows="3" required placeholder="Explain the exact problem (e.g., Phone turns off after 5 minutes, screen flickering, battery draining fast)..." class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 outline-none px-4 py-2.5 text-sm text-white"></textarea>
+            </div>
+
+            <!-- Read-Only AI Auto-Priority Indicator -->
+            <div id="autoPriorityBox" class="rounded-2xl p-3.5 bg-slate-900/75 border border-white/10 flex flex-wrap items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-blue-500/15 border border-sky-400/25 flex items-center justify-center text-sky-400 shrink-0">
+                  <i data-lucide="cpu" class="w-4 h-4"></i>
+                </div>
+                <div>
+                  <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">AI Auto-Calculated Priority</div>
+                  <div id="autoPriorityReason" class="text-xs text-slate-300">Type your problem above — priority &amp; resolution days are calculated automatically.</div>
+                </div>
+              </div>
+              <span id="autoPriorityBadge" class="text-xs font-bold px-3 py-1 rounded-full border border-slate-700 bg-slate-800/80 text-slate-400">
+                Waiting for issue...
+              </span>
+            </div>
+
+            <div id="compError" class="hidden text-xs text-rose-400"></div>
+
+            <!-- Instant Confirmation Banner -->
+            <div id="compSuccessBox" class="hidden p-4 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-xs text-emerald-200 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-emerald-300 flex items-center gap-1.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                  Complaint Registered Successfully!
+                </span>
+                <span id="compCreatedId" class="font-mono font-bold px-2.5 py-0.5 rounded bg-emerald-500/20 text-white"></span>
+              </div>
+              <p id="compCreatedEta" class="text-emerald-100/90"></p>
+              <button type="button" onclick="trackLatestComplaint()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-500/25 hover:bg-emerald-500/40 text-white font-semibold transition">
+                <i data-lucide="arrow-down-circle" class="w-3.5 h-3.5"></i>
+                View Live Day-to-Day Status
+              </button>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-xl neon-btn text-white font-semibold text-sm inline-flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Submit Complaint &amp; Generate Ticket ID
+            </button>
+          </form>
+        </div>
+
+        <!-- Right Info & SLA Overview -->
+        <div class="lg:col-span-5 space-y-5">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="glass rounded-2xl p-5 border border-white/10">
+              <div class="text-xs text-slate-400">Active Tickets</div>
+              <div id="compActiveCount" class="font-display text-3xl font-bold text-sky-400 mt-1">0</div>
+              <div class="text-[11px] text-slate-500 mt-1">Saved in browser</div>
+            </div>
+            <div class="glass rounded-2xl p-5 border border-white/10">
+              <div class="text-xs text-slate-400">Resolved Tickets</div>
+              <div id="compResolvedCount" class="font-display text-3xl font-bold text-emerald-400 mt-1">0</div>
+              <div class="text-[11px] text-slate-500 mt-1">Completed cases</div>
+            </div>
+          </div>
+
+          <div class="glass rounded-3xl p-6 border border-white/10 space-y-4">
+            <h4 class="font-display font-bold text-white text-base flex items-center gap-2">
+              <i data-lucide="calendar-clock" class="w-5 h-5 text-purple-400"></i>
+              How Day-to-Day Tracking Works
+            </h4>
+            <ul class="space-y-3 text-xs text-slate-300">
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-blue-500/20 text-sky-300 flex items-center justify-center font-bold shrink-0 mt-0.5">1</span>
+                <span><strong>AI Severity &amp; Target Date:</strong> IntelliCare automatically analyzes your complaint seriousness and assigns High (3 days), Moderate (5 days), or Low (7 days) priority with an exact completion date.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-purple-500/20 text-purple-300 flex items-center justify-center font-bold shrink-0 mt-0.5">2</span>
+                <span><strong>Automatic Daily Progression:</strong> Every day that passes automatically moves your ticket to the next stage (Diagnostics &rarr; Technician &rarr; Repair &rarr; QA &rarr; Resolved).</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-300 flex items-center justify-center font-bold shrink-0 mt-0.5">3</span>
+                <span><strong>Live Simulation Control:</strong> Inside the Complaint Status tracker below, you can also click <strong>+1 Day</strong> to preview how your status &amp; remaining days update day by day.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMPLAINT STATUS TRACKER SECTION ================= -->
+  <section id="complaint-status" class="py-20 lg:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-sky-400">Live Day-to-Day Tracker</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+            Complaint <span class="gradient-text">Status</span>
+          </h2>
+          <p class="text-slate-400 mt-2 max-w-2xl">
+            Track what is happening today, how many days are remaining, and the exact estimated completion date for every complaint.
+          </p>
+        </div>
+
+        <!-- Search by Ticket ID -->
+        <form id="ticketSearchForm" class="flex items-center gap-2 w-full md:w-auto">
+          <input id="ticketSearchInput" type="text" placeholder="Enter Ticket ID (e.g., IC-2026-...)" class="flex-1 md:w-64 rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 outline-none px-3.5 py-2.5 text-xs text-white font-mono" />
+          <button type="submit" class="px-4 py-2.5 rounded-xl neon-btn text-white text-xs font-semibold inline-flex items-center gap-1.5 shrink-0">
+            <i data-lucide="search" class="w-3.5 h-3.5"></i>
+            Track
+          </button>
+        </form>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 reveal">
+        <!-- Left Sidebar: Submitted Tickets List -->
+        <div class="lg:col-span-4 glass rounded-3xl p-5 border border-white/10 flex flex-col max-h-[620px]">
+          <div class="flex items-center justify-between mb-4 pb-3 border-b border-white/10">
+            <h3 class="font-display font-bold text-sm text-white flex items-center gap-2">
+              <i data-lucide="list-checks" class="w-4 h-4 text-sky-400"></i>
+              Your Complaints
+            </h3>
+            <span id="ticketListCount" class="text-[11px] px-2 py-0.5 rounded-full bg-blue-500/15 text-sky-300 font-semibold">0</span>
+          </div>
+          <div id="complaintTicketList" class="flex-1 overflow-y-auto space-y-2.5 pr-1">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Right Main Panel: Live Day-to-Day Status Details -->
+        <div id="complaintDetailPanel" class="lg:col-span-8 glass-strong rounded-3xl p-6 sm:p-8 border border-sky-400/20 min-h-[460px] flex flex-col justify-center">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HISTORY SECTION (AI CHAT + COMPLAINTS) ================= -->
+  <section id="history" class="py-20 lg:py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-purple-400">Complete Activity Log</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+            Your <span class="gradient-text">History</span>
+          </h2>
+          <p class="text-slate-400 mt-2 max-w-2xl">
+            View all questions you have asked IntelliCare AI and every complaint you have submitted — saved automatically in your browser.
+          </p>
+        </div>
+
+        <!-- History Filter Tabs -->
+        <div class="flex items-center gap-2 p-1 rounded-2xl glass border border-white/10 self-start md:self-auto">
+          <button id="histTabAll" onclick="switchHistoryTab('all')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 text-white transition">All Activity</button>
+          <button id="histTabChat" onclick="switchHistoryTab('chat')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition">AI Questions (<span id="histChatCount">0</span>)</button>
+          <button id="histTabComp" onclick="switchHistoryTab('complaints')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition">Complaints (<span id="histCompCount">0</span>)</button>
+        </div>
+      </div>
+
+      <div id="historyGrid" class="grid lg:grid-cols-2 gap-6 reveal">
+        <!-- Column 1: Asked AI Questions History -->
+        <div id="historyChatCard" class="glass-strong rounded-3xl p-6 border border-white/10 flex flex-col max-h-[540px]">
+          <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+            <h3 class="font-display font-bold text-base text-white flex items-center gap-2">
+              <i data-lucide="message-square-text" class="w-5 h-5 text-sky-400"></i>
+              AI Assistant History
+            </h3>
+            <button onclick="clearChatHistoryLog()" class="text-[11px] px-2.5 py-1 rounded-lg glass hover:border-rose-400/40 text-slate-400 hover:text-rose-300 transition">
+              Clear Log
+            </button>
+          </div>
+          <div id="historyChatList" class="flex-1 overflow-y-auto space-y-3 pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Column 2: Complaints History -->
+        <div id="historyComplaintsCard" class="glass-strong rounded-3xl p-6 border border-white/10 flex flex-col max-h-[540px]">
+          <div class="flex items-center justify-between gap-2 pb-4 mb-4 border-b border-white/10">
+            <h3 class="font-display font-bold text-base text-white flex items-center gap-2">
+              <i data-lucide="clipboard-list" class="w-5 h-5 text-purple-400"></i>
+              Complaints History
+            </h3>
+            <a href="#complaints" class="text-[11px] px-2.5 py-1 rounded-lg glass hover:border-sky-400/40 text-sky-300 hover:text-white transition">
+              + New Complaint
+            </a>
+          </div>
+          <div id="historyComplaintsList" class="flex-1 overflow-y-auto space-y-3 pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ADVANCED AI FEATURES ================= -->
+  <section id="features" class="py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+        <span class="text-xs font-semibold uppercase tracking-widest text-sky-400">Next-Gen Capabilities</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Built for <span class="gradient-text">Intelligent Support</span>
+        </h2>
+        <p class="text-slate-400 mt-3">
+          Eight core AI engines engineered to understand complex hardware questions, remember context, and guide customers cleanly.
+        </p>
+      </div>
+
+      <div id="featuresGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW INTELLICARE WORKS ================= -->
+  <section id="how-it-works" class="py-20 lg:py-24 relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+        <span class="text-xs font-semibold uppercase tracking-widest text-sky-400">Simple Three-Step Workflow</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          How <span class="gradient-text">IntelliCare AI 3.0</span> Works
+        </h2>
+      </div>
+
+      <div class="relative grid grid-cols-1 md:grid-cols-3 gap-8 reveal">
+        <!-- Connecting Line (Desktop) -->
+        <div class="hidden md:block absolute top-14 left-[18%] right-[18%] h-[2px] bg-gradient-to-r from-blue-500/30 via-sky-400 to-purple-500/30"></div>
+
+        <!-- Step 1 -->
+        <div class="relative glass rounded-3xl p-7 text-center border border-white/10 hover:border-sky-400/40 transition">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-blue-500/30 mb-5 relative z-10">
+            <i data-lucide="message-square-plus" class="w-8 h-8 text-white"></i>
+          </div>
+          <span class="text-xs font-bold tracking-widest text-sky-400 uppercase">Step 1 &ndash; Ask</span>
+          <h3 class="font-display text-xl font-bold text-white mt-2">Describe Your Tech Need</h3>
+          <p class="text-sm text-slate-400 mt-2.5 leading-relaxed">
+            Customers ask questions about electronics, gadgets, product comparisons, or hardware troubleshooting in natural language.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="relative glass rounded-3xl p-7 text-center border border-white/10 hover:border-purple-400/40 transition">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-purple-500/30 mb-5 relative z-10">
+            <i data-lucide="brain-circuit" class="w-8 h-8 text-white"></i>
+          </div>
+          <span class="text-xs font-bold tracking-widest text-purple-400 uppercase">Step 2 &ndash; Understand</span>
+          <h3 class="font-display text-xl font-bold text-white mt-2">Context &amp; Memory Analysis</h3>
+          <p class="text-sm text-slate-400 mt-2.5 leading-relaxed">
+            IntelliCare AI understands the question, selected product category, and prior conversation memory to pinpoint the exact intent.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="relative glass rounded-3xl p-7 text-center border border-white/10 hover:border-cyan-400/40 transition">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center shadow-lg shadow-cyan-500/30 mb-5 relative z-10">
+            <i data-lucide="sparkles" class="w-8 h-8 text-white"></i>
+          </div>
+          <span class="text-xs font-bold tracking-widest text-cyan-400 uppercase">Step 3 &ndash; Assist</span>
+          <h3 class="font-display text-xl font-bold text-white mt-2">Intelligent Resolution</h3>
+          <p class="text-sm text-slate-400 mt-2.5 leading-relaxed">
+            The AI provides clear, actionable guidance, step-by-step fixes, or tailored electronics recommendations instantly.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CUSTOMER FEEDBACK & REVIEW SYSTEM ================= -->
+  <section id="feedback" class="py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+        <div>
+          <span class="text-xs font-semibold uppercase tracking-widest text-sky-400">Customer Feedback &amp; Review System</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+            Share Your <span class="gradient-text">Experience</span>
+          </h2>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-medium self-start md:self-auto">
+          <i data-lucide="info" class="w-3.5 h-3.5"></i>
+          Frontend Session Demo &bull; Submissions stay in this browser session only
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 reveal">
+        <!-- Feedback Form -->
+        <div class="lg:col-span-5 glass-strong rounded-3xl p-6 sm:p-7 border border-white/10">
+          <h3 class="font-display text-xl font-bold text-white mb-5">Submit Feedback</h3>
+          <form id="feedbackForm" class="space-y-4" novalidate>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Your Name</label>
+              <input id="fbName" type="text" required placeholder="Enter your name" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 outline-none px-4 py-2.5 text-sm text-white" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Star Rating</label>
+              <div id="starRatingContainer" class="flex items-center gap-2">
+                <!-- 5 stars via JS -->
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Overall Sentiment</label>
+              <div class="grid grid-cols-2 gap-3">
+                <button type="button" id="sentPosBtn" onclick="setSentiment('positive')" class="py-2.5 px-3 rounded-xl border border-emerald-400/40 bg-emerald-500/15 text-emerald-300 text-sm font-medium inline-flex items-center justify-center gap-2 transition">
+                  <i data-lucide="thumbs-up" class="w-4 h-4"></i> Positive
+                </button>
+                <button type="button" id="sentNegBtn" onclick="setSentiment('negative')" class="py-2.5 px-3 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-400 text-sm font-medium inline-flex items-center justify-center gap-2 transition">
+                  <i data-lucide="thumbs-down" class="w-4 h-4"></i> Negative
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Your Review</label>
+              <textarea id="fbComment" rows="3" required placeholder="Tell us how IntelliCare AI 3.0 helped you..." class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 outline-none px-4 py-2.5 text-sm text-white"></textarea>
+            </div>
+
+            <div id="fbError" class="hidden text-xs text-rose-400"></div>
+            <div id="fbSuccess" class="hidden text-xs text-emerald-400"></div>
+
+            <button type="submit" class="w-full py-3 rounded-xl neon-btn text-white font-semibold text-sm">
+              Submit Session Feedback
+            </button>
+          </form>
+        </div>
+
+        <!-- Feedback Dashboard & Review Cards -->
+        <div class="lg:col-span-7 space-y-5">
+          <!-- Session Summary Cards -->
+          <div class="grid grid-cols-3 gap-4">
+            <div class="glass rounded-2xl p-4 text-center">
+              <div class="text-xs text-slate-400">Session Reviews</div>
+              <div id="fbCount" class="font-display text-2xl font-bold text-white mt-1">0</div>
+            </div>
+            <div class="glass rounded-2xl p-4 text-center">
+              <div class="text-xs text-slate-400">Average Rating</div>
+              <div id="fbAvg" class="font-display text-2xl font-bold text-amber-400 mt-1">&mdash;</div>
+            </div>
+            <div class="glass rounded-2xl p-4 text-center">
+              <div class="text-xs text-slate-400">Positive Share</div>
+              <div id="fbPosRate" class="font-display text-2xl font-bold text-emerald-400 mt-1">&mdash;</div>
+            </div>
+          </div>
+
+          <!-- Reviews List -->
+          <div id="feedbackList" class="glass rounded-3xl p-6 min-h-[260px] flex flex-col justify-center">
+            <div class="text-center py-8 text-slate-400">
+              <i data-lucide="message-square-heart" class="w-10 h-10 mx-auto text-slate-600 mb-3"></i>
+              <p class="font-medium text-slate-300">No session reviews submitted yet</p>
+              <p class="text-xs text-slate-500 mt-1">We never fabricate customer reviews. Submit the first review in this session to see it live here.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT SECTION ================= -->
+  <section id="about" class="py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="glass-strong rounded-3xl p-8 sm:p-12 border border-white/10 grid lg:grid-cols-12 gap-10 items-center reveal">
+        <div class="lg:col-span-7 space-y-5">
+          <span class="text-xs font-semibold uppercase tracking-widest text-sky-400">About IntelliCare AI 3.0</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white">
+            Technology Meets <span class="gradient-text">Intelligence.</span>
+          </h2>
+          <p class="text-slate-300 leading-relaxed">
+            IntelliCare AI 3.0 is built to make customer support smarter, faster, and more accessible through AI-powered assistance and intelligent conversation memory. Instead of forcing users through static FAQs and slow ticket queues, IntelliCare delivers immediate, context-aware technical guidance across every major electronics category.
+          </p>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Engineered with clean API architecture, persistent Hindsight conversation memory support, and a modern dark-glass interface, IntelliCare AI 3.0 bridges the gap between everyday technology users and instant expert-grade support.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <span class="px-3.5 py-1.5 rounded-full glass text-xs text-sky-300 border border-sky-400/25">v3.0 &bull; Dec 2026</span>
+            <span class="px-3.5 py-1.5 rounded-full glass text-xs text-purple-300 border border-purple-400/25">Hindsight Memory Enabled</span>
+            <span class="px-3.5 py-1.5 rounded-full glass text-xs text-cyan-300 border border-cyan-400/25">Electronics Specialist</span>
+          </div>
+        </div>
+
+        <!-- Futuristic HUD Visual -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl bg-gradient-to-br from-blue-950/80 via-slate-900 to-purple-950/70 border border-sky-400/25 p-6 overflow-hidden">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-5">
+              <span class="font-mono text-sky-300">SYSTEM_HUD // INTELLICARE_3.0</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[10px]">ACTIVE</span>
+            </div>
+            <div class="space-y-3 font-mono text-xs">
+              <div class="flex justify-between p-3 rounded-xl bg-black/35 border border-white/5">
+                <span class="text-slate-400">Release Build</span>
+                <span class="text-white">Dec 2026 (v3.0)</span>
+              </div>
+              <div class="flex justify-between p-3 rounded-xl bg-black/35 border border-white/5">
+                <span class="text-slate-400">Supported Domains</span>
+                <span class="text-sky-300">10 Electronics Categories</span>
+              </div>
+              <div class="flex justify-between p-3 rounded-xl bg-black/35 border border-white/5">
+                <span class="text-slate-400">Memory Bank</span>
+                <span class="text-purple-300">intellicare-ai-3</span>
+              </div>
+              <div class="flex justify-between p-3 rounded-xl bg-black/35 border border-white/5">
+                <span class="text-slate-400">Voice &amp; AI Mode</span>
+                <span class="text-cyan-300">TE / HI / EN + Gemini</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT SECTION ================= -->
+  <section id="contact" class="py-20 lg:py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-semibold uppercase tracking-widest text-sky-400">Get In Touch</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Contact <span class="gradient-text">IntelliCare AI 3.0</span>
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-8 reveal">
+        <!-- Contact Form -->
+        <div class="lg:col-span-7 glass-strong rounded-3xl p-6 sm:p-8 border border-white/10">
+          <form id="contactForm" class="space-y-4" novalidate>
+            <div class="grid sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Name</label>
+                <input id="contactName" type="text" required placeholder="Your full name" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 outline-none px-4 py-3 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-slate-300 mb-1.5">Email</label>
+                <input id="contactEmail" type="email" required placeholder="you@example.com" class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 outline-none px-4 py-3 text-sm text-white" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-300 mb-1.5">Message</label>
+              <textarea id="contactMessage" rows="4" required placeholder="Write your message or inquiry..." class="w-full rounded-xl bg-slate-900/90 border border-slate-700 focus:border-sky-400 outline-none px-4 py-3 text-sm text-white"></textarea>
+            </div>
+            <div id="contactStatus" class="hidden text-xs"></div>
+            <button type="submit" class="px-7 py-3 rounded-xl neon-btn text-white font-semibold text-sm inline-flex items-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              Send Message
+            </button>
+          </form>
+        </div>
+
+        <!-- Contact Placeholders -->
+        <div class="lg:col-span-5 glass rounded-3xl p-6 sm:p-8 border border-white/10 flex flex-col justify-between space-y-6">
+          <div class="space-y-5">
+            <h3 class="font-display text-xl font-bold text-white">Contact Information</h3>
+            <p class="text-xs text-slate-400">Reach out to our IntelliCare AI 3.0 Command Center for technical support and inquiries.</p>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-blue-500/15 text-sky-400 flex items-center justify-center shrink-0">
+                <i data-lucide="mail" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400">Support Email</div>
+                <div class="text-sm font-medium text-white">support@intellicare-nexus.in</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+                <i data-lucide="phone" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400">24/7 India Support Helpline</div>
+                <div class="text-sm font-medium text-white">+91 98400 30300</div>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                <i data-lucide="map-pin" class="w-5 h-5"></i>
+              </div>
+              <div>
+                <div class="text-xs text-slate-400">Headquarters</div>
+                <div class="text-sm font-medium text-white leading-relaxed">
+                  IntelliCare Nova Spire, Floor 12,<br />
+                  Aether Tech Park, Cyberia Bay,<br />
+                  Visakhapatnam, Andhra Pradesh 530045, India
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 border-t border-white/10">
+            <div class="text-xs text-slate-400 mb-3">Follow IntelliCare AI 3.0</div>
+            <div class="flex items-center gap-3">
+              <!-- Instagram -->
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl glass hover:border-pink-400/60 hover:bg-pink-500/15 flex items-center justify-center text-pink-400 hover:text-pink-300 transition hover:-translate-y-0.5" title="Instagram" aria-label="Instagram">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+              </a>
+              <!-- X / Twitter -->
+              <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl glass hover:border-sky-400/60 hover:bg-sky-500/15 flex items-center justify-center text-sky-400 hover:text-sky-300 transition hover:-translate-y-0.5" title="X (Twitter)" aria-label="X Twitter">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              </a>
+              <!-- LinkedIn -->
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl glass hover:border-blue-400/60 hover:bg-blue-500/15 flex items-center justify-center text-blue-400 hover:text-blue-300 transition hover:-translate-y-0.5" title="LinkedIn" aria-label="LinkedIn">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"/></svg>
+              </a>
+              <!-- YouTube -->
+              <a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="w-11 h-11 rounded-xl glass hover:border-red-400/60 hover:bg-red-500/15 flex items-center justify-center text-red-400 hover:text-red-300 transition hover:-translate-y-0.5" title="YouTube" aria-label="YouTube">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="border-t border-white/10 bg-midnight/80 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-12 gap-8 pb-8 border-b border-white/10">
+        <div class="md:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+              <i data-lucide="cpu" class="w-4 h-4 text-white"></i>
+            </div>
+            <span class="font-display font-bold text-lg text-white">IntelliCare <span class="text-sky-400">AI 3.0</span></span>
+          </div>
+          <p class="text-sm text-slate-400 max-w-sm">
+            Next-generation AI customer support platform for electronics, gadgets, and intelligent troubleshooting.
+          </p>
+        </div>
+
+        <div class="md:col-span-4">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-3">Navigation</h4>
+          <div class="grid grid-cols-2 gap-2 text-sm text-slate-400">
+            <a href="#home" class="hover:text-sky-300 transition">Home</a>
+            <a href="#products" class="hover:text-sky-300 transition">Products</a>
+            <a href="#ai-assistant" class="hover:text-sky-300 transition">AI Assistant</a>
+            <a href="#features" class="hover:text-sky-300 transition">Features</a>
+            <a href="#how-it-works" class="hover:text-sky-300 transition">How It Works</a>
+            <a href="#feedback" class="hover:text-sky-300 transition">Feedback</a>
+            <a href="#complaints" class="hover:text-sky-300 transition">Complaints</a>
+            <a href="#complaint-status" class="hover:text-sky-300 transition">Complaint Status</a>
+            <a href="#history" class="hover:text-sky-300 transition">History</a>
+            <a href="#about" class="hover:text-sky-300 transition">About</a>
+            <a href="#contact" class="hover:text-sky-300 transition">Contact</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-3">Release Info</h4>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            v3.0 &bull; Dec 2026 Release<br />
+            Knowledge Base: Dec 2026<br />
+            Flask <code class="text-sky-300">/api/chat</code> Ready
+          </p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+        <p>&copy; 2026 IntelliCare AI 3.0. All rights reserved.</p>
+        <p>Built for Futuristic Intelligent Customer Support</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= FLOATING CHAT LAUNCHER & SLIDE-OVER DRAWER ================= -->
+  <button
+    id="floatingChatBtn"
+    onclick="toggleDrawer(true)"
+    class="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-2xl neon-btn text-white flex items-center justify-center shadow-2xl"
+    title="Open IntelliCare AI Assistant"
+    aria-label="Open AI Chat Drawer"
+  >
+    <i data-lucide="bot" class="w-7 h-7"></i>
+  </button>
+
+  <div id="chatDrawerOverlay" onclick="toggleDrawer(false)" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 hidden"></div>
+  <aside id="chatDrawer" class="fixed top-0 right-0 h-full w-full sm:w-[430px] bg-midnight border-l border-sky-400/25 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="p-4 border-b border-white/10 flex items-center justify-between bg-obsidian/80">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+          <i data-lucide="bot" class="w-5 h-5 text-white"></i>
+        </div>
+        <div>
+          <div class="font-display font-bold text-sm text-white">IntelliCare AI 3.0</div>
+          <div class="text-[11px] text-emerald-400">Online &bull; <span id="drawerCreditsText" class="text-sky-300 font-semibold">10 / 10 Credits</span></div>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="openSettingsModal('backend')" class="p-2 rounded-lg hover:bg-white/10 text-slate-300" title="Backend Settings">
+          <i data-lucide="settings" class="w-4 h-4"></i>
+        </button>
+        <button onclick="clearConversation()" class="p-2 rounded-lg hover:bg-white/10 text-slate-300" title="Clear Chat">
+          <i data-lucide="trash-2" class="w-4 h-4"></i>
+        </button>
+        <button onclick="toggleDrawer(false)" class="p-2 rounded-lg hover:bg-white/10 text-slate-300" title="Close">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="drawerChatMessages" class="flex-1 overflow-y-auto p-4 space-y-4">
+      <!-- Synced with main chat -->
+    </div>
+
+    <div class="p-4 border-t border-white/10 bg-obsidian/90 space-y-2">
+      <div class="flex items-center justify-between text-[11px]">
+        <select id="drawerVoiceLangSelect" onchange="syncVoiceLang(this.value)" class="rounded-lg bg-slate-900 border border-slate-700 px-2 py-1 text-[11px] text-sky-300 font-semibold outline-none">
+          <option value="en-IN">English</option>
+          <option value="te-IN">తెలుగు</option>
+          <option value="hi-IN">हिन्दी</option>
+        </select>
+        <span id="drawerVoiceStatus" class="hidden text-rose-300 font-semibold">Listening...</span>
+      </div>
+      <div class="flex items-end gap-2">
+        <textarea
+          id="drawerChatInput"
+          rows="1"
+          placeholder="Type or tap Mic (EN / తె / हि)..."
+          class="flex-1 resize-none rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none px-3.5 py-2.5 text-sm text-white max-h-28"
+        ></textarea>
+        <button id="drawerMicBtn" type="button" onclick="toggleVoiceInput('drawer')" title="Voice Note" class="h-10 w-10 rounded-xl glass border border-sky-400/35 text-sky-300 hover:text-white inline-flex items-center justify-center shrink-0 transition">
+          <i data-lucide="mic" class="w-4 h-4"></i>
+        </button>
+        <button id="drawerSendBtn" onclick="handleSend('drawer')" class="h-10 px-4 rounded-xl neon-btn text-white text-sm font-semibold">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= FLOATING MAGNIFIER BAR ================= -->
+  <div id="magnifierBar" class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 glass-strong rounded-2xl px-4 py-2.5 border border-sky-400/40 shadow-2xl flex items-center gap-3">
+    <span class="text-xs font-bold text-sky-300 flex items-center gap-1.5">
+      <i data-lucide="zoom-in" class="w-4 h-4"></i>
+      Magnifier
+    </span>
+    <div class="flex items-center gap-1.5">
+      <button onclick="changeZoom(-10)" class="w-7 h-7 rounded-lg glass hover:border-sky-400/50 text-white font-bold text-sm flex items-center justify-center" title="Zoom Out">&minus;</button>
+      <span id="magZoomLabel" class="font-mono text-xs font-bold text-white w-12 text-center">115%</span>
+      <button onclick="changeZoom(10)" class="w-7 h-7 rounded-lg glass hover:border-sky-400/50 text-white font-bold text-sm flex items-center justify-center" title="Zoom In">+</button>
+    </div>
+    <button onclick="setZoomLevel(100)" class="text-[11px] px-2 py-1 rounded-lg glass hover:border-sky-400/40 text-slate-300 hover:text-white">Reset</button>
+    <button onclick="toggleMagnifier(false)" class="p-1 rounded-lg hover:bg-white/10 text-slate-400 hover:text-rose-300" title="Turn Off Magnifier">
+      <i data-lucide="x" class="w-4 h-4"></i>
+    </button>
+  </div>
+
+  <!-- ================= ACCOUNT DETAILS MODAL (ONLY NAME & LOGGED-IN EMAIL) ================= -->
+  <div id="accountModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass-strong rounded-3xl max-w-md w-full p-6 border border-sky-400/30 shadow-2xl">
+      <div class="flex items-center justify-between mb-5">
+        <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+          <i data-lucide="user-circle-2" class="w-5 h-5 text-sky-400"></i>
+          Account Details
+        </h3>
+        <button onclick="closeAccountModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Signed-In View: ONLY Name & Email -->
+      <div id="accountSignedInView" class="space-y-4">
+        <div class="flex items-center gap-4 p-4 rounded-2xl bg-slate-900/75 border border-white/10">
+          <div id="accModalAvatar" class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-xl font-bold text-white shadow-lg shrink-0">
+            A
+          </div>
+          <div class="min-w-0">
+            <div class="text-[11px] uppercase tracking-wider text-emerald-400 font-semibold">Signed In</div>
+            <div id="accModalName" class="font-display text-lg font-bold text-white truncate mt-0.5">IntelliCare Member</div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-2xl bg-slate-900/60 border border-white/10">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Name</div>
+            <div id="accDetailName" class="text-sm font-semibold text-white mt-1">IntelliCare Member</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-slate-900/60 border border-white/10">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Logged-in Email</div>
+            <div id="accDetailEmail" class="text-sm font-semibold text-sky-300 mt-1 break-all">member@intellicare-nexus.in</div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-2">
+          <button onclick="closeAccountModal()" class="px-4 py-2 rounded-xl glass text-slate-300 hover:text-white text-xs font-medium">Close</button>
+          <button onclick="signOutUser()" class="px-5 py-2 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/40 text-rose-200 text-xs font-semibold inline-flex items-center gap-1.5 transition">
+            <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <!-- Signed-Out View: Simple Sign In (Name & Email only) -->
+      <form id="accountSignInForm" class="hidden space-y-4" novalidate>
+        <p class="text-xs text-slate-400">You are currently signed out. Sign in with your Name and Email to view your account details.</p>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Name</label>
+          <input id="signInNameInput" type="text" required placeholder="Enter your name" class="w-full rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none px-3.5 py-2.5 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Email</label>
+          <input id="signInEmailInput" type="email" required placeholder="you@example.com" class="w-full rounded-xl bg-slate-900 border border-slate-700 focus:border-sky-400 outline-none px-3.5 py-2.5 text-sm text-white" />
+        </div>
+        <div id="signInError" class="hidden text-xs text-rose-400"></div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" onclick="closeAccountModal()" class="px-4 py-2 rounded-xl glass text-slate-300 hover:text-white text-xs font-medium">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-xl neon-btn text-white text-xs font-semibold">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= SETTINGS MODAL (DISPLAY, ACCESSIBILITY & AI BACKEND) ================= -->
+  <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="glass-strong rounded-3xl max-w-lg w-full p-6 border border-sky-400/30 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="font-display text-lg font-bold text-white flex items-center gap-2">
+          <i data-lucide="settings" class="w-5 h-5 text-sky-400"></i>
+          IntelliCare Settings
+        </h3>
+        <button onclick="closeSettingsModal()" class="p-1.5 rounded-lg hover:bg-white/10 text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Settings Tabs -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-slate-900/80 border border-white/10 mb-5">
+        <button id="tabBtnDisplay" onclick="switchSettingsTab('display')" class="py-2 px-3 rounded-xl text-xs font-semibold bg-blue-600 text-white transition">
+          Display &amp; Accessibility
+        </button>
+        <button id="tabBtnBackend" onclick="switchSettingsTab('backend')" class="py-2 px-3 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition">
+          AI Backend &amp; API
+        </button>
+      </div>
+
+      <!-- TAB 1: Display & Accessibility -->
+      <div id="settingsTabDisplay" class="space-y-3.5 text-sm">
+        <!-- Theme Mode: Dark / Light -->
+        <div class="p-3.5 rounded-2xl bg-slate-900/65 border border-white/10 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-blue-500/15 text-sky-400 flex items-center justify-center shrink-0">
+              <i data-lucide="sun-moon" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">Theme Mode</div>
+              <div class="text-[11px] text-slate-400">Switch between Dark &amp; Light theme</div>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-800/80 border border-white/10">
+            <button id="themeDarkBtn" onclick="setTheme('dark')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-600 text-white transition">Dark</button>
+            <button id="themeLightBtn" onclick="setTheme('light')" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition">Light</button>
+          </div>
+        </div>
+
+        <!-- Bold Letters Toggle -->
+        <div class="p-3.5 rounded-2xl bg-slate-900/65 border border-white/10 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center shrink-0">
+              <i data-lucide="bold" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">Bold Letters</div>
+              <div class="text-[11px] text-slate-400">Make all text bolder &amp; easier to read</div>
+            </div>
+          </div>
+          <button id="toggleBoldSwitch" onclick="toggleBoldText()" class="ic-switch" role="switch" aria-checked="false" aria-label="Toggle Bold Letters">
+            <span class="ic-switch-knob"></span>
+          </button>
+        </div>
+
+        <!-- Magnifier Toggle & Controls -->
+        <div class="p-3.5 rounded-2xl bg-slate-900/65 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-9 h-9 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                <i data-lucide="zoom-in" class="w-4 h-4"></i>
+              </div>
+              <div>
+                <div class="text-xs font-bold text-white">Screen Magnifier</div>
+                <div class="text-[11px] text-slate-400">Zoom in text &amp; show floating magnifier bar</div>
+              </div>
+            </div>
+            <button id="toggleMagSwitch" onclick="toggleMagnifier()" class="ic-switch" role="switch" aria-checked="false" aria-label="Toggle Magnifier">
+              <span class="ic-switch-knob"></span>
+            </button>
+          </div>
+          <div id="magPresetRow" class="hidden flex items-center justify-between gap-2 pt-2 border-t border-white/10">
+            <span class="text-[11px] text-slate-400">Zoom Level:</span>
+            <div class="flex items-center gap-1.5">
+              <button onclick="setZoomLevel(100)" class="px-2.5 py-1 rounded-lg glass text-[11px] font-semibold text-slate-200 hover:border-sky-400/50">100%</button>
+              <button onclick="setZoomLevel(115)" class="px-2.5 py-1 rounded-lg glass text-[11px] font-semibold text-slate-200 hover:border-sky-400/50">115%</button>
+              <button onclick="setZoomLevel(130)" class="px-2.5 py-1 rounded-lg glass text-[11px] font-semibold text-slate-200 hover:border-sky-400/50">130%</button>
+              <button onclick="setZoomLevel(150)" class="px-2.5 py-1 rounded-lg glass text-[11px] font-semibold text-slate-200 hover:border-sky-400/50">150%</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Background Animations Toggle -->
+        <div class="p-3.5 rounded-2xl bg-slate-900/65 border border-white/10 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">Background Particles</div>
+              <div class="text-[11px] text-slate-400">Turn animated starfield background ON/OFF</div>
+            </div>
+          </div>
+          <button id="toggleAnimSwitch" onclick="toggleParticles()" class="ic-switch active" role="switch" aria-checked="true" aria-label="Toggle Particles">
+            <span class="ic-switch-knob"></span>
+          </button>
+        </div>
+
+        <!-- Floating Chat Widget Toggle -->
+        <div class="p-3.5 rounded-2xl bg-slate-900/65 border border-white/10 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+              <i data-lucide="bot" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <div class="text-xs font-bold text-white">Floating AI Chat Button</div>
+              <div class="text-[11px] text-slate-400">Show or hide bottom-right quick chat icon</div>
+            </div>
+          </div>
+          <button id="toggleFloatChatSwitch" onclick="toggleFloatingChat()" class="ic-switch active" role="switch" aria-checked="true" aria-label="Toggle Floating Chat">
+            <span class="ic-switch-knob"></span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button onclick="resetDisplaySettings()" class="px-3.5 py-2 rounded-xl glass text-slate-300 hover:text-white text-xs font-medium">Reset Defaults</button>
+          <button onclick="closeSettingsModal()" class="px-5 py-2 rounded-xl neon-btn text-white text-xs font-semibold">Done</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: AI Backend & API -->
+      <div id="settingsTabBackend" class="hidden space-y-4 text-sm">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Connection Mode</label>
+          <select id="backendModeSelect" onchange="toggleSettingsFields()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-white outline-none focus:border-sky-400">
+            <option value="flask">Custom Flask Backend (POST /api/chat)</option>
+            <option value="gemini">Direct Gemini API (Standalone Browser Mode)</option>
+          </select>
+        </div>
+
+        <div id="flaskSettingsBox" class="space-y-2">
+          <label class="block text-xs font-medium text-slate-300">Flask API Endpoint URL</label>
+          <input id="flaskUrlInput" type="text" placeholder="http://127.0.0.1:5000/api/chat or /api/chat" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-white outline-none focus:border-sky-400 font-mono text-xs" />
+          <p class="text-[11px] text-slate-400">
+            Use <code class="text-sky-300">/api/chat</code> if served directly by Flask, or <code class="text-sky-300">http://127.0.0.1:5000/api/chat</code> when opening this HTML file locally with Flask running.
+          </p>
+        </div>
+
+        <div id="geminiSettingsBox" class="hidden space-y-2">
+          <label class="block text-xs font-medium text-slate-300">Gemini API Key (Stored locally in your browser only)</label>
+          <input id="geminiKeyInput" type="password" placeholder="AIza..." class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-2.5 text-white outline-none focus:border-sky-400 font-mono text-xs" />
+          <p class="text-[11px] text-slate-400">
+            Pre-configured with default IntelliCare key. You can also switch to Flask backend or enter your own Gemini API key.
+          </p>
+        </div>
+
+        <!-- Hindsight Agent Memory Integration -->
+        <div class="p-4 rounded-2xl bg-slate-900/75 border border-purple-400/25 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-purple-300 flex items-center gap-1.5">
+                <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+                Hindsight Memory (Recall &amp; Retain)
+              </div>
+              <div class="text-[11px] text-slate-400">Persistent long-term memory bank across sessions</div>
+            </div>
+            <button type="button" id="toggleHsSwitch" onclick="toggleHindsightSetting()" class="ic-switch active" role="switch" aria-checked="true" aria-label="Toggle Hindsight Memory">
+              <span class="ic-switch-knob"></span>
+            </button>
+          </div>
+          <div id="hindsightFieldsBox" class="space-y-2.5 pt-1">
+            <div>
+              <label class="block text-[11px] font-medium text-slate-300 mb-1">Hindsight Base URL</label>
+              <input id="hsUrlInput" type="text" placeholder="https://api.hindsight.ai or http://localhost:8888" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none focus:border-purple-400 font-mono text-xs" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-medium text-slate-300 mb-1">Bank ID</label>
+                <input id="hsBankInput" type="text" placeholder="intellicare-ai-3" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none focus:border-purple-400 font-mono text-xs" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-medium text-slate-300 mb-1">Hindsight API Key (Cloud)</label>
+                <input id="hsApiKeyInput" type="password" placeholder="Optional for local Docker" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-white outline-none focus:border-purple-400 font-mono text-xs" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-end gap-2 pt-2">
+          <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl glass text-slate-300 hover:text-white text-xs font-medium">Cancel</button>
+          <button onclick="saveSettings()" class="px-5 py-2 rounded-xl neon-btn text-white text-xs font-semibold">Save API Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-6 z-50 hidden px-4 py-2.5 rounded-xl glass-strong border border-sky-400/35 text-xs text-sky-200 shadow-xl"></div>
+
+  <!-- ================= APPLICATION SCRIPT ================= -->
+  <script>
+    // ---------- Data Definitions ----------
+    const CATEGORIES = [
+      {
+        name: 'Smartphones',
+        desc: 'Battery health, charging issues, 5G, camera comparisons & OS fixes.',
+        icon: 'smartphone',
+        img: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'Laptops',
+        desc: 'Buying guides, thermal tuning, RAM/SSD upgrades & driver support.',
+        icon: 'laptop',
+        img: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'Smart TVs',
+        desc: 'OLED vs Mini-LED advice, HDMI eARC setup & streaming app fixes.',
+        icon: 'tv',
+        img: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'Headphones',
+        desc: 'ANC troubleshooting, Bluetooth pairing, codecs & sound profiles.',
+        icon: 'headphones',
+        img: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'Smartwatches',
+        desc: 'Health sensor calibration, watchOS/Wear OS sync & battery tips.',
+        icon: 'watch',
+        img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'Digital Cameras',
+        desc: 'Mirrorless lens matching, exposure settings & firmware guidance.',
+        icon: 'camera',
+        img: 'https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'Gaming Accessories',
+        desc: 'Low-latency mice, mechanical keyboards, headsets & RGB sync.',
+        icon: 'gamepad-2',
+        img: 'https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'Tablets',
+        desc: 'Stylus pairing, productivity workflows, split-screen & display tips.',
+        icon: 'tablet',
+        img: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'Home Appliances',
+        desc: 'Smart IoT setup, energy efficiency, error codes & maintenance.',
+        icon: 'home',
+        img: 'https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        name: 'Computer Accessories',
+        desc: 'USB-C hubs, 4K monitors, GaN chargers, docks & ergonomic gear.',
+        icon: 'hard-drive',
+        img: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    const FEATURES = [
+      { icon: 'bot', title: 'AI-Powered Customer Support', desc: 'Instant, natural-language assistance tailored for consumer electronics and modern gadgets.' },
+      { icon: 'database', title: 'Intelligent Conversation Memory', desc: 'Retains multi-turn context and Hindsight recall memory so you never repeat device details.' },
+      { icon: 'user-check', title: 'Personalized Product Assistance', desc: 'Matches recommendations to your budget, workload, and ecosystem preferences.' },
+      { icon: 'cpu', title: 'Smart Electronics Guidance', desc: 'Up-to-date Dec 2026 specs, compatibility checks, and clear side-by-side comparisons.' },
+      { icon: 'zap', title: 'Instant AI Responses', desc: 'Low-latency backend integration with real-time response tracking and retry controls.' },
+      { icon: 'layers', title: 'Context-Aware Conversations', desc: 'Click Ask AI on any product card to automatically inject category context.' },
+      { icon: 'bar-chart-3', title: 'Customer Feedback Analysis', desc: 'Built-in helpfulness voting and session feedback dashboard to track support quality.' },
+      { icon: 'wrench', title: 'Intelligent Troubleshooting', desc: 'Structured step-by-step diagnostics for charging, connectivity, audio, and software.' }
+    ];
+
+    // ---------- Application State ----------
+    const DEFAULT_GEMINI_KEY = ''; // Paste your key in Settings; it's stored only in your browser's localStorage
+    const DAILY_CREDIT_LIMIT = 10;
+
+    const state = {
+      backendMode: localStorage.getItem('ic_backend_mode') || 'gemini',
+      flaskUrl: localStorage.getItem('ic_flask_url') || (window.location.protocol === 'file:' ? 'http://127.0.0.1:5000/api/chat' : '/api/chat'),
+      geminiKey: localStorage.getItem('ic_gemini_key') || DEFAULT_GEMINI_KEY,
+      hindsightEnabled: localStorage.getItem('ic_hs_enabled') !== 'false',
+      hindsightUrl: localStorage.getItem('ic_hs_url') || 'https://api.hindsight.ai',
+      hindsightApiKey: localStorage.getItem('ic_hs_api_key') || '',
+      hindsightBankId: localStorage.getItem('ic_hs_bank_id') || 'intellicare-ai-3',
+      selectedCategory: null,
+      isLoading: false,
+      latencies: [],
+      votes: { up: 0, down: 0 },
+      messages: [
+        {
+          id: 'welcome-1',
+          role: 'assistant',
+          text: 'Welcome to **IntelliCare AI 3.0** (December 2026 Edition). Ask me anything in **English, తెలుగు, or हिन्दी** about smartphones, laptops, headphones, smartwatches, or troubleshooting—or pick a category above and click **Ask AI**.',
+          time: formatTime(new Date()),
+          vote: null
+        }
+      ],
+      feedbackRating: 5,
+      feedbackSentiment: 'positive',
+      feedbackItems: []
+    };
+
+    // ---------- Utility Functions ----------
+    function formatTime(date) {
+      return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function renderMarkdown(text) {
+      let safe = escapeHtml(text);
+      safe = safe.replace(/`([^`]+)`/g, '<code>$1</code>');
+      safe = safe.replace(/\*\*([^*]+)\*\*/g, '<strong class="text-white font-semibold">$1</strong>');
+      const lines = safe.split('\n');
+      let html = '';
+      let inUl = false;
+      let inOl = false;
+
+      for (const rawLine of lines) {
+        const line = rawLine.trimEnd();
+        const h3Match = line.match(/^###\s+(.*)$/);
+        const h2Match = line.match(/^##\s+(.*)$/);
+        const ulMatch = line.match(/^\s*[-*]\s+(.*)$/);
+        const olMatch = line.match(/^\s*\d+\.\s+(.*)$/);
+
+        if (h3Match) {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (inOl) { html += '</ol>'; inOl = false; }
+          html += `<h3>${h3Match[1]}</h3>`;
+        } else if (h2Match) {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (inOl) { html += '</ol>'; inOl = false; }
+          html += `<h2>${h2Match[1]}</h2>`;
+        } else if (ulMatch) {
+          if (inOl) { html += '</ol>'; inOl = false; }
+          if (!inUl) { html += '<ul>'; inUl = true; }
+          html += `<li>${ulMatch[1]}</li>`;
+        } else if (olMatch) {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (!inOl) { html += '<ol>'; inOl = true; }
+          html += `<li>${olMatch[1]}</li>`;
+        } else {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (inOl) { html += '</ol>'; inOl = false; }
+          if (line.trim()) html += `<p>${line}</p>`;
+        }
+      }
+      if (inUl) html += '</ul>';
+      if (inOl) html += '</ol>';
+      return html || `<p>${safe}</p>`;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    // ---------- Render Product Showcase & Features ----------
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = CATEGORIES.map(cat => `
+        <div class="product-card glass rounded-2xl overflow-hidden flex flex-col border border-white/10">
+          <div class="relative h-36 overflow-hidden bg-slate-900">
+            <img src="${cat.img}" alt="${cat.name}" loading="lazy"
+                 onerror="this.style.display='none'"
+                 class="w-full h-full object-cover opacity-85" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
+            <div class="absolute top-2.5 left-2.5 w-8 h-8 rounded-lg glass flex items-center justify-center text-sky-400">
+              <i data-lucide="${cat.icon}" class="w-4 h-4"></i>
+            </div>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between">
+            <div>
+              <h3 class="font-display font-bold text-white text-base">${cat.name}</h3>
+              <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">${cat.desc}</p>
+            </div>
+            <button onclick="askAboutCategory('${cat.name}')"
+                    class="mt-4 w-full py-2 px-3 rounded-xl bg-blue-500/15 hover:bg-blue-500/30 border border-sky-400/30 text-sky-300 hover:text-white text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              Ask AI
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderFeatures() {
+      const grid = document.getElementById('featuresGrid');
+      grid.innerHTML = FEATURES.map((f, idx) => `
+        <div class="glass rounded-2xl p-6 border border-white/10 hover:border-sky-400/40 transition group reveal">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500/20 to-purple-500/20 border border-sky-400/25 flex items-center justify-center text-sky-400 mb-4 group-hover:scale-110 transition-transform">
+            <i data-lucide="${f.icon}" class="w-5 h-5"></i>
+          </div>
+          <div class="text-[10px] font-mono text-slate-500 mb-1">0${idx + 1}</div>
+          <h3 class="font-display font-bold text-white text-base">${f.title}</h3>
+          <p class="text-xs text-slate-400 mt-2 leading-relaxed">${f.desc}</p>
+        </div>
+      `).join('');
+    }
+
+    // ---------- Chat Rendering & Actions ----------
+    function renderChat() {
+      const containers = [
+        document.getElementById('mainChatMessages'),
+        document.getElementById('drawerChatMessages')
+      ];
+
+      const html = state.messages.map(m => {
+        if (m.role === 'user') {
+          return `
+            <div class="flex justify-end">
+              <div class="max-w-[82%] rounded-2xl rounded-br-sm bg-gradient-to-br from-blue-600 to-purple-600 px-4 py-3 text-sm text-white shadow-lg shadow-blue-600/20">
+                ${m.category ? `<div class="text-[10px] uppercase tracking-wider text-sky-200 mb-1">Category: ${escapeHtml(m.category)}</div>` : ''}
+                <div class="whitespace-pre-wrap">${escapeHtml(m.text)}</div>
+                <div class="text-[10px] text-blue-100/75 text-right mt-1">${m.time}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        if (m.error) {
+          return `
+            <div class="flex items-start gap-2.5">
+              <div class="w-8 h-8 rounded-xl bg-rose-500/20 border border-rose-400/30 flex items-center justify-center text-rose-400 shrink-0">
+                <i data-lucide="alert-triangle" class="w-4 h-4"></i>
+              </div>
+              <div class="max-w-[85%] rounded-2xl rounded-bl-sm bg-rose-950/50 border border-rose-500/30 px-4 py-3 text-xs text-rose-200 space-y-2">
+                <div class="font-semibold text-rose-300">Connection Error</div>
+                <p class="leading-relaxed">${escapeHtml(m.text)}</p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  ${m.retryPrompt ? `<button onclick="retryMessage('${m.id}')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 text-rose-100 font-medium">Retry</button>` : ''}
+                  <button onclick="openSettingsModal('backend')" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-medium">Open Backend Settings</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="flex items-start gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white shrink-0">
+              <i data-lucide="bot" class="w-4 h-4"></i>
+            </div>
+            <div class="max-w-[85%] rounded-2xl rounded-bl-sm glass border border-white/10 px-4 py-3 text-sm text-slate-200">
+              <div class="chat-prose leading-relaxed">${renderMarkdown(m.text)}</div>
+              <div class="mt-2.5 pt-2 border-t border-white/5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                <span>${m.time}${m.latency ? ` &bull; ${m.latency}ms` : ''}</span>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="copyMessage('${m.id}')" class="px-2 py-0.5 rounded hover:bg-white/10 hover:text-white transition" title="Copy response">Copy</button>
+                  <button onclick="voteMessage('${m.id}', 'up')" class="px-2 py-0.5 rounded transition ${m.vote === 'up' ? 'bg-emerald-500/25 text-emerald-300' : 'hover:bg-white/10'}" title="Helpful">👍 Helpful</button>
+                  <button onclick="voteMessage('${m.id}', 'down')" class="px-2 py-0.5 rounded transition ${m.vote === 'down' ? 'bg-rose-500/25 text-rose-300' : 'hover:bg-white/10'}" title="Not Helpful">👎</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const typingHtml = state.isLoading ? `
+        <div class="flex items-start gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center text-white shrink-0">
+            <i data-lucide="bot" class="w-4 h-4"></i>
+          </div>
+          <div class="glass rounded-2xl rounded-bl-sm px-4 py-3.5 inline-flex items-center gap-1.5 border border-sky-400/25">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="text-xs text-slate-400 ml-2">Thinking...</span>
+          </div>
+        </div>
+      ` : '';
+
+      containers.forEach(c => {
+        if (!c) return;
+        c.innerHTML = html + typingHtml;
+        c.scrollTop = c.scrollHeight;
+      });
+
+      lucide.createIcons();
+      updateTelemetry();
+    }
+
+    function updateTelemetry() {
+      const userAndBotCount = state.messages.filter(m => m.id !== 'welcome-1' && !m.error).length;
+      document.getElementById('statMessages').textContent = userAndBotCount;
+
+      if (state.latencies.length > 0) {
+        const avg = Math.round(state.latencies.reduce((a, b) => a + b, 0) / state.latencies.length);
+        document.getElementById('statLatency').textContent = `${avg} ms`;
+      } else {
+        document.getElementById('statLatency').textContent = '—';
+      }
+
+      const totalVotes = state.votes.up + state.votes.down;
+      if (totalVotes > 0) {
+        document.getElementById('statHelpful').textContent = `${Math.round((state.votes.up / totalVotes) * 100)}%`;
+      } else {
+        document.getElementById('statHelpful').textContent = '—';
+      }
+
+      const modeLabel = state.backendMode === 'flask' ? 'Flask API (/api/chat)' : 'Gemini API Direct';
+      document.getElementById('statEngineMode').textContent = modeLabel;
+      document.getElementById('activeEndpointLabel').textContent = state.backendMode === 'flask' ? state.flaskUrl : 'Gemini Direct Mode';
+    }
+
+    function buildSanitizedGeminiContents(currentPrompt, category) {
+      const raw = state.messages
+        .filter(m => !m.error && m.id !== 'welcome-1' && m.text && m.text.trim())
+        .slice(-6);
+
+      const cleaned = [];
+      for (const m of raw) {
+        const role = m.role === 'assistant' ? 'model' : 'user';
+        let txt = m.text.trim();
+        if (role === 'model' && txt.length > 500) {
+          txt = txt.slice(0, 500) + '...';
+        }
+        if (cleaned.length === 0 && role === 'model') continue;
+        if (cleaned.length > 0 && cleaned[cleaned.length - 1].role === role) {
+          cleaned[cleaned.length - 1].parts[0].text += '\n' + txt;
+        } else {
+          cleaned.push({ role, parts: [{ text: txt }] });
+        }
+      }
+
+      const formattedCurrent = category ? `[Category: ${category}] ${currentPrompt}` : currentPrompt;
+      if (cleaned.length === 0 || cleaned[cleaned.length - 1].role !== 'user') {
+        cleaned.push({ role: 'user', parts: [{ text: formattedCurrent }] });
+      }
+      return cleaned;
+    }
+
+    async function fetchWithTimeout(url, options, timeoutMs = 12000) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // ---------- Hindsight Agent Memory Client (Recall & Retain) ----------
+    function getHindsightHeaders() {
+      const headers = { 'Content-Type': 'application/json' };
+      if (state.hindsightApiKey && state.hindsightApiKey.trim()) {
+        headers['Authorization'] = `Bearer ${state.hindsightApiKey.trim()}`;
+        headers['X-API-Key'] = state.hindsightApiKey.trim();
+      }
+      return headers;
+    }
+
+    function normalizeHindsightBaseUrl() {
+      return (state.hindsightUrl || 'https://api.hindsight.ai').replace(/\/+$/, '');
+    }
+
+    async function recallFromHindsight(queryText) {
+      if (!state.hindsightEnabled) return [];
+      const baseUrl = normalizeHindsightBaseUrl();
+      const bankId = encodeURIComponent(state.hindsightBankId || 'intellicare-ai-3');
+      const url = `${baseUrl}/v1/default/banks/${bankId}/memories/recall`;
+      try {
+        const res = await fetchWithTimeout(url, {
+          method: 'POST',
+          headers: getHindsightHeaders(),
+          body: JSON.stringify({ query: queryText, budget: 'mid', max_tokens: 1024 })
+        }, 5000);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const items = Array.isArray(data)
+          ? data
+          : (Array.isArray(data.results) ? data.results : (Array.isArray(data.memories) ? data.memories : []));
+        return items
+          .map(it => (typeof it === 'string' ? it : (it.content || it.text || it.memory || it.observation || '')))
+          .filter(Boolean)
+          .slice(0, 6);
+      } catch (_) {
+        return [];
+      }
+    }
+
+    async function retainToHindsight(userPrompt, assistantReply, category) {
+      if (!state.hindsightEnabled) return;
+      const baseUrl = normalizeHindsightBaseUrl();
+      const bankId = encodeURIComponent(state.hindsightBankId || 'intellicare-ai-3');
+      const url = `${baseUrl}/v1/default/banks/${bankId}/memories`;
+      const content = category
+        ? `[Category: ${category}] User: ${userPrompt}\nAssistant: ${assistantReply}`
+        : `User: ${userPrompt}\nAssistant: ${assistantReply}`;
+      try {
+        await fetchWithTimeout(url, {
+          method: 'POST',
+          headers: getHindsightHeaders(),
+          body: JSON.stringify({
+            items: [{ content, tags: ['intellicare-3.0', ...(category ? [category.toLowerCase().replace(/\s+/g, '-')] : [])] }]
+          })
+        }, 6000);
+      } catch (_) {
+        // Non-blocking memory retain
+      }
+    }
+
+    function updateHindsightBadge() {
+      const badge = document.getElementById('hindsightStatusBadge');
+      const sw = document.getElementById('toggleHsSwitch');
+      const fields = document.getElementById('hindsightFieldsBox');
+      if (badge) {
+        badge.textContent = state.hindsightEnabled
+          ? `Hindsight Memory: ON (${state.hindsightBankId || 'intellicare-ai-3'})`
+          : 'Hindsight Memory: OFF';
+        badge.className = state.hindsightEnabled
+          ? 'text-purple-300 font-semibold'
+          : 'text-slate-500 font-semibold';
+      }
+      if (sw) {
+        sw.classList.toggle('active', state.hindsightEnabled);
+        sw.setAttribute('aria-checked', String(state.hindsightEnabled));
+      }
+      if (fields) {
+        fields.style.opacity = state.hindsightEnabled ? '1' : '0.45';
+      }
+    }
+
+    function toggleHindsightSetting() {
+      state.hindsightEnabled = !state.hindsightEnabled;
+      localStorage.setItem('ic_hs_enabled', String(state.hindsightEnabled));
+      updateHindsightBadge();
+      showToast(state.hindsightEnabled ? 'Hindsight Memory enabled' : 'Hindsight Memory disabled');
+    }
+
+    async function sendMessageToBackend(promptText, category) {
+      state.isLoading = true;
+      document.getElementById('mainSendBtn').disabled = true;
+      document.getElementById('drawerSendBtn').disabled = true;
+      renderChat();
+
+      const startTime = performance.now();
+
+      try {
+        const recalledMemories = await recallFromHindsight(promptText);
+        const memoryContextBlock = recalledMemories.length > 0
+          ? `\n[Hindsight Recalled Memory]:\n- ${recalledMemories.join('\n- ')}`
+          : '';
+        let replyText = '';
+
+        if (state.backendMode === 'flask') {
+          const payload = {
+            message: category ? `[Category: ${category}] ${promptText}` : promptText,
+            category: category || undefined,
+            bank_id: state.hindsightBankId || 'intellicare-ai-3',
+            recalled_memories: recalledMemories,
+            current_date: new Date().toISOString(),
+            history: state.messages
+              .filter(m => !m.error && m.id !== 'welcome-1')
+              .slice(-6)
+              .map(m => ({ role: m.role, content: m.text.slice(0, 500) }))
+          };
+
+          const res = await fetchWithTimeout(state.flaskUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          }, 15000);
+
+          if (!res.ok) {
+            throw new Error(`Flask backend returned HTTP ${res.status}. Make sure your Flask server is running and CORS is enabled.`);
+          }
+
+          const data = await res.json();
+          replyText = data.response || data.reply || data.answer || data.message || (typeof data === 'string' ? data : '');
+          if (!replyText) {
+            throw new Error('Flask backend responded without a recognizable text field (expected "response", "reply", or "message").');
+          }
+        } else {
+          if (!state.geminiKey.trim()) {
+            throw new Error('No Gemini API key configured. Open Backend Settings to enter a Gemini API key or switch to your Flask backend.');
+          }
+          const modelsToTry = ['gemini-3.5-flash-lite', 'gemini-3.5-flash', 'gemini-3-flash-preview'];
+          const contents = buildSanitizedGeminiContents(promptText, category);
+          const nowObj = new Date();
+          const liveDateStr = nowObj.toLocaleDateString('en-US', {
+            weekday: 'long', year: 'numeric', month: 'long', day: 'numeric'
+          });
+          const liveTimeStr = nowObj.toLocaleTimeString('en-US', {
+            hour: '2-digit', minute: '2-digit'
+          });
+          const liveYear = nowObj.getFullYear();
+
+          const liveSystemPrompt = [
+            `You are IntelliCare AI 3.0 (Live ${liveYear} Edition), an accurate, helpful electronics & gadget customer support assistant.`,
+            `CURRENT LIVE DATE & TIME: ${liveDateStr}, ${liveTimeStr} (December ${liveYear}).`,
+            `Give accurate, well-structured, practical answers with clear steps and specs when helpful. Always reply in the exact same language the user asks in (English, Telugu, or Hindi), without mixing languages unless requested.${memoryContextBlock}`
+          ].join(' ');
+
+          let lastError = null;
+          for (const modelName of modelsToTry) {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(state.geminiKey.trim())}`;
+            const reqBody = {
+              systemInstruction: { parts: [{ text: liveSystemPrompt }] },
+              generationConfig: {
+                maxOutputTokens: 1024,
+                temperature: 0.45
+              },
+              contents
+            };
+            try {
+              const res = await fetchWithTimeout(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(reqBody)
+              }, 14000);
+
+              const data = await res.json();
+              if (!res.ok) {
+                lastError = data.error?.message || `Gemini API error (HTTP ${res.status}).`;
+                if (res.status === 503 || res.status === 429 || res.status === 404) {
+                  continue;
+                }
+                throw new Error(lastError);
+              }
+              const parts = data.candidates?.[0]?.content?.parts || [];
+              replyText = parts.filter(p => p.text && !p.thought).map(p => p.text).join('').trim();
+              if (replyText) break;
+              lastError = 'Empty response from Gemini API.';
+            } catch (e) {
+              if (e.name === 'AbortError') {
+                lastError = `${modelName} timed out — trying backup model...`;
+                continue;
+              }
+              lastError = e.message;
+              break;
+            }
+          }
+          if (!replyText) throw new Error(lastError || 'AI server is busy right now. Please click Retry.');
+        }
+
+        const latency = Math.round(performance.now() - startTime);
+        state.latencies.push(latency);
+        state.messages.push({
+          id: 'ai-' + Date.now(),
+          role: 'assistant',
+          text: replyText,
+          time: formatTime(new Date()),
+          latency,
+          vote: null
+        });
+
+        await retainToHindsight(promptText, replyText, category);
+        consumeOneCredit();
+        recordChatHistoryEntry(promptText, replyText, category);
+      } catch (err) {
+        state.messages.push({
+          id: 'err-' + Date.now(),
+          role: 'assistant',
+          error: true,
+          text: err.name === 'AbortError'
+            ? 'Request took too long and was stopped automatically. Click Retry for a fresh fast response.'
+            : (err.message || 'Unable to reach the AI backend. Please verify your connection or check Backend Settings.'),
+          retryPrompt: promptText,
+          retryCategory: category,
+          time: formatTime(new Date())
+        });
+      } finally {
+        state.isLoading = false;
+        document.getElementById('mainSendBtn').disabled = false;
+        document.getElementById('drawerSendBtn').disabled = false;
+        renderChat();
+        renderCreditsUI();
+        updateHindsightBadge();
+      }
+    }
+
+    // ---------- Daily AI Credits Engine (10 Credits / Day per User) ----------
+    function getTodayDateKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getCreditsState() {
+      const today = getTodayDateKey();
+      const savedDate = localStorage.getItem('ic_credits_date');
+      let used = parseInt(localStorage.getItem('ic_credits_used') || '0', 10);
+      if (savedDate !== today || isNaN(used) || used < 0) {
+        used = 0;
+        localStorage.setItem('ic_credits_date', today);
+        localStorage.setItem('ic_credits_used', '0');
+      }
+      const remaining = Math.max(0, DAILY_CREDIT_LIMIT - used);
+      return { used, remaining, limit: DAILY_CREDIT_LIMIT };
+    }
+
+    function consumeOneCredit() {
+      const c = getCreditsState();
+      const nextUsed = Math.min(DAILY_CREDIT_LIMIT, c.used + 1);
+      localStorage.setItem('ic_credits_date', getTodayDateKey());
+      localStorage.setItem('ic_credits_used', String(nextUsed));
+      renderCreditsUI();
+    }
+
+    function renderCreditsUI() {
+      const { remaining, limit } = getCreditsState();
+      const mainPill = document.getElementById('mainCreditsPill');
+      const mainText = document.getElementById('mainCreditsText');
+      const drawerText = document.getElementById('drawerCreditsText');
+      const banner = document.getElementById('mainCreditBanner');
+      const bannerText = document.getElementById('mainCreditBannerText');
+
+      const mainInput = document.getElementById('mainChatInput');
+      const drawerInput = document.getElementById('drawerChatInput');
+      const mainSend = document.getElementById('mainSendBtn');
+      const drawerSend = document.getElementById('drawerSendBtn');
+      const mainMic = document.getElementById('mainMicBtn');
+      const drawerMic = document.getElementById('drawerMicBtn');
+
+      if (mainText) mainText.textContent = `Credits: ${remaining} / ${limit}`;
+      if (drawerText) drawerText.textContent = `${remaining} / ${limit} Credits`;
+
+      if (mainPill) {
+        if (remaining === 0) {
+          mainPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-400/40 text-xs font-semibold text-rose-300';
+        } else if (remaining <= 3) {
+          mainPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-xs font-semibold text-amber-300';
+        } else {
+          mainPill.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/35 text-xs font-semibold text-emerald-300';
+        }
+      }
+
+      if (remaining === 0) {
+        if (banner && bannerText) {
+          banner.className = 'rounded-xl px-3.5 py-2.5 text-xs flex items-center justify-between gap-2 border bg-rose-500/15 border-rose-400/35 text-rose-200';
+          bannerText.textContent = `Daily AI Credit Limit Reached (0 / ${limit}). AI Assistant is paused until tomorrow. Complaints, Complaint Status & History remain unlimited!`;
+        }
+        [mainInput, drawerInput].forEach(el => {
+          if (el) {
+            el.disabled = true;
+            el.placeholder = 'Daily AI credit limit reached (0 / 10). Resets tomorrow.';
+          }
+        });
+        [mainSend, drawerSend, mainMic, drawerMic].forEach(btn => {
+          if (btn) btn.disabled = true;
+        });
+      } else {
+        if (remaining <= 3 && banner && bannerText) {
+          banner.className = 'rounded-xl px-3.5 py-2.5 text-xs flex items-center justify-between gap-2 border bg-amber-500/15 border-amber-400/35 text-amber-200';
+          bannerText.textContent = `Low Credits Warning: Only ${remaining} AI ${remaining === 1 ? 'credit' : 'credits'} remaining for today (resets tomorrow).`;
+        } else if (banner) {
+          banner.className = 'hidden';
+        }
+        [mainInput, drawerInput].forEach(el => {
+          if (el) el.disabled = false;
+        });
+        if (!state.isLoading) {
+          [mainSend, drawerSend, mainMic, drawerMic].forEach(btn => {
+            if (btn) btn.disabled = false;
+          });
+        }
+      }
+      lucide.createIcons();
+    }
+
+    function handleSend(source) {
+      if (state.isLoading) return;
+      const { remaining } = getCreditsState();
+      if (remaining <= 0) {
+        showToast('Daily AI credit limit reached (0 / 10). Resets tomorrow!');
+        renderCreditsUI();
+        return;
+      }
+      const input = document.getElementById(source === 'drawer' ? 'drawerChatInput' : 'mainChatInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const cat = state.selectedCategory;
+      state.messages.push({
+        id: 'user-' + Date.now(),
+        role: 'user',
+        text,
+        category: cat,
+        time: formatTime(new Date())
+      });
+
+      input.value = '';
+      input.style.height = 'auto';
+      renderChat();
+      sendMessageToBackend(text, cat);
+    }
+
+    function retryMessage(errId) {
+      const idx = state.messages.findIndex(m => m.id === errId);
+      if (idx === -1) return;
+      const { retryPrompt, retryCategory } = state.messages[idx];
+      state.messages.splice(idx, 1);
+      renderChat();
+      sendMessageToBackend(retryPrompt, retryCategory);
+    }
+
+    function copyMessage(id) {
+      const msg = state.messages.find(m => m.id === id);
+      if (!msg) return;
+      navigator.clipboard.writeText(msg.text).then(() => showToast('Response copied to clipboard!'));
+    }
+
+    function voteMessage(id, type) {
+      const msg = state.messages.find(m => m.id === id);
+      if (!msg) return;
+      if (msg.vote === type) return;
+      if (msg.vote === 'up') state.votes.up--;
+      if (msg.vote === 'down') state.votes.down--;
+      msg.vote = type;
+      state.votes[type]++;
+      renderChat();
+      showToast(type === 'up' ? 'Marked as Helpful 👍' : 'Feedback recorded 👎');
+    }
+
+    function clearConversation() {
+      state.messages = [
+        {
+          id: 'welcome-1',
+          role: 'assistant',
+          text: 'Conversation cleared. How can **IntelliCare AI 3.0** assist you with your electronics today?',
+          time: formatTime(new Date()),
+          vote: null
+        }
+      ];
+      state.latencies = [];
+      state.votes = { up: 0, down: 0 };
+      renderChat();
+      showToast('Conversation cleared.');
+    }
+
+    function useSuggestedPrompt(text) {
+      const input = document.getElementById('mainChatInput');
+      input.value = text;
+      input.focus();
+      handleSend('main');
+    }
+
+    function askAboutCategory(categoryName) {
+      state.selectedCategory = categoryName;
+      document.getElementById('activeCategoryText').textContent = categoryName;
+      const pill = document.getElementById('activeCategoryPill');
+      pill.classList.remove('hidden');
+      pill.classList.add('inline-flex');
+
+      const input = document.getElementById('mainChatInput');
+      input.placeholder = `Ask IntelliCare AI about ${categoryName}...`;
+      document.getElementById('ai-assistant').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => input.focus(), 450);
+      showToast(`Category context set: ${categoryName}`);
+    }
+
+    function clearCategoryContext() {
+      state.selectedCategory = null;
+      const pill = document.getElementById('activeCategoryPill');
+      pill.classList.add('hidden');
+      pill.classList.remove('inline-flex');
+      document.getElementById('mainChatInput').placeholder = 'Ask about smartphones, laptops, troubleshooting, or specs...';
+    }
+
+    function startChatting() {
+      document.getElementById('ai-assistant').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('mainChatInput').focus(), 450);
+    }
+
+    function toggleDrawer(open) {
+      const drawer = document.getElementById('chatDrawer');
+      const overlay = document.getElementById('chatDrawerOverlay');
+      if (open) {
+        overlay.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+        setTimeout(() => document.getElementById('drawerChatInput').focus(), 200);
+      } else {
+        overlay.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    // ---------- Settings Modal (Display + Backend) ----------
+    function switchSettingsTab(tab) {
+      const disp = document.getElementById('settingsTabDisplay');
+      const back = document.getElementById('settingsTabBackend');
+      const btnD = document.getElementById('tabBtnDisplay');
+      const btnB = document.getElementById('tabBtnBackend');
+      if (tab === 'backend') {
+        disp.classList.add('hidden');
+        back.classList.remove('hidden');
+        btnB.className = 'py-2 px-3 rounded-xl text-xs font-semibold bg-blue-600 text-white transition';
+        btnD.className = 'py-2 px-3 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition';
+      } else {
+        back.classList.add('hidden');
+        disp.classList.remove('hidden');
+        btnD.className = 'py-2 px-3 rounded-xl text-xs font-semibold bg-blue-600 text-white transition';
+        btnB.className = 'py-2 px-3 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition';
+      }
+    }
+
+    function openSettingsModal(tab) {
+      document.getElementById('backendModeSelect').value = state.backendMode;
+      document.getElementById('flaskUrlInput').value = state.flaskUrl;
+      document.getElementById('geminiKeyInput').value = state.geminiKey;
+      document.getElementById('hsUrlInput').value = state.hindsightUrl;
+      document.getElementById('hsBankInput').value = state.hindsightBankId;
+      document.getElementById('hsApiKeyInput').value = state.hindsightApiKey;
+      updateHindsightBadge();
+      toggleSettingsFields();
+      switchSettingsTab(tab || 'display');
+      const modal = document.getElementById('settingsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    // ---------- Display & Accessibility Preferences ----------
+    const uiPrefs = {
+      theme: localStorage.getItem('ic_ui_theme') || 'dark',
+      bold: localStorage.getItem('ic_ui_bold') === 'true',
+      magnifier: localStorage.getItem('ic_ui_mag') === 'true',
+      zoom: parseInt(localStorage.getItem('ic_ui_zoom') || '115', 10),
+      particles: localStorage.getItem('ic_ui_particles') !== 'false',
+      floatingChat: localStorage.getItem('ic_ui_float_chat') !== 'false'
+    };
+
+    function applyUiPrefs() {
+      const root = document.documentElement;
+      if (uiPrefs.theme === 'light') {
+        root.classList.add('light-theme');
+        root.classList.remove('dark');
+      } else {
+        root.classList.remove('light-theme');
+        root.classList.add('dark');
+      }
+      const darkBtn = document.getElementById('themeDarkBtn');
+      const lightBtn = document.getElementById('themeLightBtn');
+      if (darkBtn && lightBtn) {
+        if (uiPrefs.theme === 'light') {
+          lightBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-600 text-white transition';
+          darkBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
+        } else {
+          darkBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-blue-600 text-white transition';
+          lightBtn.className = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-400 hover:text-white transition';
+        }
+      }
+
+      root.classList.toggle('bold-text', uiPrefs.bold);
+      const boldSw = document.getElementById('toggleBoldSwitch');
+      if (boldSw) {
+        boldSw.classList.toggle('active', uiPrefs.bold);
+        boldSw.setAttribute('aria-checked', String(uiPrefs.bold));
+      }
+
+      const magSw = document.getElementById('toggleMagSwitch');
+      const magBar = document.getElementById('magnifierBar');
+      const magRow = document.getElementById('magPresetRow');
+      const magLbl = document.getElementById('magZoomLabel');
+      if (magSw) {
+        magSw.classList.toggle('active', uiPrefs.magnifier);
+        magSw.setAttribute('aria-checked', String(uiPrefs.magnifier));
+      }
+      if (magBar) magBar.classList.toggle('hidden', !uiPrefs.magnifier);
+      if (magRow) magRow.classList.toggle('hidden', !uiPrefs.magnifier);
+      if (uiPrefs.magnifier) {
+        document.body.style.zoom = uiPrefs.zoom + '%';
+        if (magLbl) magLbl.textContent = uiPrefs.zoom + '%';
+      } else {
+        document.body.style.zoom = '100%';
+      }
+
+      const pCanvas = document.getElementById('particleCanvas');
+      const animSw = document.getElementById('toggleAnimSwitch');
+      if (pCanvas) pCanvas.style.display = uiPrefs.particles ? 'block' : 'none';
+      if (animSw) {
+        animSw.classList.toggle('active', uiPrefs.particles);
+        animSw.setAttribute('aria-checked', String(uiPrefs.particles));
+      }
+
+      const floatBtn = document.getElementById('floatingChatBtn');
+      const floatSw = document.getElementById('toggleFloatChatSwitch');
+      if (floatBtn) floatBtn.classList.toggle('hidden', !uiPrefs.floatingChat);
+      if (floatSw) {
+        floatSw.classList.toggle('active', uiPrefs.floatingChat);
+        floatSw.setAttribute('aria-checked', String(uiPrefs.floatingChat));
+      }
+    }
+
+    function setTheme(mode) {
+      uiPrefs.theme = mode;
+      localStorage.setItem('ic_ui_theme', mode);
+      applyUiPrefs();
+      showToast(mode === 'light' ? 'Switched to Light Theme ☀️' : 'Switched to Dark Theme 🌙');
+    }
+
+    function toggleBoldText() {
+      uiPrefs.bold = !uiPrefs.bold;
+      localStorage.setItem('ic_ui_bold', String(uiPrefs.bold));
+      applyUiPrefs();
+      showToast(uiPrefs.bold ? 'Bold Letters enabled' : 'Bold Letters turned off');
+    }
+
+    function toggleMagnifier(forceState) {
+      uiPrefs.magnifier = typeof forceState === 'boolean' ? forceState : !uiPrefs.magnifier;
+      if (uiPrefs.magnifier && uiPrefs.zoom <= 100) uiPrefs.zoom = 115;
+      localStorage.setItem('ic_ui_mag', String(uiPrefs.magnifier));
+      localStorage.setItem('ic_ui_zoom', String(uiPrefs.zoom));
+      applyUiPrefs();
+      showToast(uiPrefs.magnifier ? `Magnifier ON (${uiPrefs.zoom}%)` : 'Magnifier turned OFF');
+    }
+
+    function setZoomLevel(val) {
+      uiPrefs.zoom = Math.max(90, Math.min(160, val));
+      uiPrefs.magnifier = true;
+      localStorage.setItem('ic_ui_mag', 'true');
+      localStorage.setItem('ic_ui_zoom', String(uiPrefs.zoom));
+      applyUiPrefs();
+    }
+
+    function changeZoom(delta) {
+      setZoomLevel(uiPrefs.zoom + delta);
+    }
+
+    function toggleParticles() {
+      uiPrefs.particles = !uiPrefs.particles;
+      localStorage.setItem('ic_ui_particles', String(uiPrefs.particles));
+      applyUiPrefs();
+      showToast(uiPrefs.particles ? 'Background particles ON' : 'Background particles OFF');
+    }
+
+    function toggleFloatingChat() {
+      uiPrefs.floatingChat = !uiPrefs.floatingChat;
+      localStorage.setItem('ic_ui_float_chat', String(uiPrefs.floatingChat));
+      applyUiPrefs();
+      showToast(uiPrefs.floatingChat ? 'Floating AI Chat Button ON' : 'Floating AI Chat Button OFF');
+    }
+
+    function resetDisplaySettings() {
+      uiPrefs.theme = 'dark';
+      uiPrefs.bold = false;
+      uiPrefs.magnifier = false;
+      uiPrefs.zoom = 115;
+      uiPrefs.particles = true;
+      uiPrefs.floatingChat = true;
+      localStorage.setItem('ic_ui_theme', 'dark');
+      localStorage.setItem('ic_ui_bold', 'false');
+      localStorage.setItem('ic_ui_mag', 'false');
+      localStorage.setItem('ic_ui_zoom', '115');
+      localStorage.setItem('ic_ui_particles', 'true');
+      localStorage.setItem('ic_ui_float_chat', 'true');
+      applyUiPrefs();
+      showToast('Display settings reset to default.');
+    }
+
+    // ---------- Profile & Account Details (Name + Email Only) ----------
+    let userAccount = {
+      signedIn: localStorage.getItem('ic_acc_signed_in') !== 'false',
+      name: localStorage.getItem('ic_acc_name') || 'IntelliCare Member',
+      email: localStorage.getItem('ic_acc_email') || 'member@intellicare-nexus.in'
+    };
+
+    function renderProfileUI() {
+      const initial = userAccount.signedIn && userAccount.name ? userAccount.name.trim().charAt(0).toUpperCase() : '?';
+      document.getElementById('navProfileAvatar').textContent = initial;
+      document.getElementById('navProfileLabel').textContent = userAccount.signedIn ? userAccount.name.split(' ')[0] : 'Sign In';
+
+      const dropHeader = document.getElementById('profileDropdownHeader');
+      const authBtnText = document.getElementById('profileAuthBtnText');
+      const authBtn = document.getElementById('profileSignOutBtn');
+
+      if (userAccount.signedIn) {
+        dropHeader.classList.remove('hidden');
+        document.getElementById('dropUserName').textContent = userAccount.name;
+        document.getElementById('dropUserEmail').textContent = userAccount.email;
+        authBtnText.textContent = 'Sign Out';
+        authBtn.className = 'w-full text-left px-3 py-2 rounded-xl hover:bg-rose-500/15 text-xs font-semibold text-rose-300 flex items-center gap-2.5 transition';
+      } else {
+        dropHeader.classList.add('hidden');
+        authBtnText.textContent = 'Sign In';
+        authBtn.className = 'w-full text-left px-3 py-2 rounded-xl hover:bg-sky-500/15 text-xs font-semibold text-sky-300 flex items-center gap-2.5 transition';
+      }
+
+      document.getElementById('accModalAvatar').textContent = initial;
+      document.getElementById('accModalName').textContent = userAccount.name;
+      document.getElementById('accDetailName').textContent = userAccount.name;
+      document.getElementById('accDetailEmail').textContent = userAccount.email;
+
+      const signedInView = document.getElementById('accountSignedInView');
+      const signInForm = document.getElementById('accountSignInForm');
+      if (userAccount.signedIn) {
+        signedInView.classList.remove('hidden');
+        signInForm.classList.add('hidden');
+      } else {
+        signedInView.classList.add('hidden');
+        signInForm.classList.remove('hidden');
+      }
+    }
+
+    function toggleProfileDropdown() {
+      document.getElementById('profileDropdown').classList.toggle('hidden');
+    }
+
+    function closeProfileDropdown() {
+      document.getElementById('profileDropdown').classList.add('hidden');
+    }
+
+    function openAccountModal() {
+      closeProfileDropdown();
+      renderProfileUI();
+      const modal = document.getElementById('accountModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      lucide.createIcons();
+    }
+
+    function closeAccountModal() {
+      const modal = document.getElementById('accountModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function signOutUser() {
+      userAccount.signedIn = false;
+      localStorage.setItem('ic_acc_signed_in', 'false');
+      renderProfileUI();
+      closeProfileDropdown();
+      showToast('Signed out successfully.');
+    }
+
+    function handleProfileAuthAction() {
+      if (userAccount.signedIn) {
+        signOutUser();
+      } else {
+        openAccountModal();
+      }
+    }
+
+    document.getElementById('accountSignInForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('signInNameInput').value.trim();
+      const email = document.getElementById('signInEmailInput').value.trim();
+      const errEl = document.getElementById('signInError');
+      errEl.classList.add('hidden');
+      if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errEl.textContent = 'Please enter a valid Name and Email address.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      userAccount = { signedIn: true, name, email };
+      localStorage.setItem('ic_acc_signed_in', 'true');
+      localStorage.setItem('ic_acc_name', name);
+      localStorage.setItem('ic_acc_email', email);
+      renderProfileUI();
+      showToast(`Signed in as ${name}`);
+    });
+
+    document.addEventListener('click', e => {
+      const wrapper = document.getElementById('profileMenuWrapper');
+      if (wrapper && !wrapper.contains(e.target)) {
+        closeProfileDropdown();
+      }
+    });
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settingsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function toggleSettingsFields() {
+      const mode = document.getElementById('backendModeSelect').value;
+      document.getElementById('flaskSettingsBox').classList.toggle('hidden', mode !== 'flask');
+      document.getElementById('geminiSettingsBox').classList.toggle('hidden', mode !== 'gemini');
+    }
+
+    function saveSettings() {
+      state.backendMode = document.getElementById('backendModeSelect').value;
+      state.flaskUrl = document.getElementById('flaskUrlInput').value.trim() || '/api/chat';
+      state.geminiKey = document.getElementById('geminiKeyInput').value.trim();
+      state.hindsightUrl = document.getElementById('hsUrlInput').value.trim() || 'https://api.hindsight.ai';
+      state.hindsightBankId = document.getElementById('hsBankInput').value.trim() || 'intellicare-ai-3';
+      state.hindsightApiKey = document.getElementById('hsApiKeyInput').value.trim();
+      localStorage.setItem('ic_backend_mode', state.backendMode);
+      localStorage.setItem('ic_flask_url', state.flaskUrl);
+      localStorage.setItem('ic_gemini_key', state.geminiKey);
+      localStorage.setItem('ic_hs_url', state.hindsightUrl);
+      localStorage.setItem('ic_hs_bank_id', state.hindsightBankId);
+      localStorage.setItem('ic_hs_api_key', state.hindsightApiKey);
+      updateHindsightBadge();
+      updateTelemetry();
+      closeSettingsModal();
+      showToast('Backend & Hindsight settings saved!');
+    }
+
+    // ---------- Feedback System ----------
+    function renderStars() {
+      const container = document.getElementById('starRatingContainer');
+      container.innerHTML = [1, 2, 3, 4, 5].map(n => `
+        <button type="button" onclick="setRating(${n})" class="p-1 transition hover:scale-110" aria-label="Rate ${n} stars">
+          <i data-lucide="star" class="w-6 h-6 ${n <= state.feedbackRating ? 'fill-amber-400 text-amber-400' : 'text-slate-600'}"></i>
+        </button>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function setRating(n) {
+      state.feedbackRating = n;
+      renderStars();
+    }
+
+    function setSentiment(val) {
+      state.feedbackSentiment = val;
+      const pos = document.getElementById('sentPosBtn');
+      const neg = document.getElementById('sentNegBtn');
+      if (val === 'positive') {
+        pos.className = 'py-2.5 px-3 rounded-xl border border-emerald-400/40 bg-emerald-500/15 text-emerald-300 text-sm font-medium inline-flex items-center justify-center gap-2 transition';
+        neg.className = 'py-2.5 px-3 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-400 text-sm font-medium inline-flex items-center justify-center gap-2 transition';
+      } else {
+        neg.className = 'py-2.5 px-3 rounded-xl border border-rose-400/40 bg-rose-500/15 text-rose-300 text-sm font-medium inline-flex items-center justify-center gap-2 transition';
+        pos.className = 'py-2.5 px-3 rounded-xl border border-slate-700 bg-slate-900/70 text-slate-400 text-sm font-medium inline-flex items-center justify-center gap-2 transition';
+      }
+    }
+
+    function renderFeedbackList() {
+      const list = document.getElementById('feedbackList');
+      const items = state.feedbackItems;
+      document.getElementById('fbCount').textContent = items.length;
+
+      if (items.length === 0) return;
+
+      const avg = (items.reduce((s, i) => s + i.rating, 0) / items.length).toFixed(1);
+      const posPct = Math.round((items.filter(i => i.sentiment === 'positive').length / items.length) * 100);
+      document.getElementById('fbAvg').textContent = `${avg} ★`;
+      document.getElementById('fbPosRate').textContent = `${posPct}%`;
+
+      list.classList.remove('justify-center');
+      list.innerHTML = `<div class="space-y-3">` + items.map(item => `
+        <div class="p-4 rounded-2xl bg-slate-900/70 border border-white/10">
+          <div class="flex items-center justify-between gap-2">
+            <div class="font-semibold text-sm text-white">${escapeHtml(item.name)}</div>
+            <span class="text-[11px] px-2 py-0.5 rounded-full ${item.sentiment === 'positive' ? 'bg-emerald-500/15 text-emerald-300' : 'bg-rose-500/15 text-rose-300'}">
+              ${item.sentiment === 'positive' ? 'Positive' : 'Negative'}
+            </span>
+          </div>
+          <div class="text-amber-400 text-xs mt-1">${'★'.repeat(item.rating)}${'☆'.repeat(5 - item.rating)}</div>
+          <p class="text-xs text-slate-300 mt-2 leading-relaxed">${escapeHtml(item.comment)}</p>
+          <div class="text-[10px] text-slate-500 mt-2">${item.time} &bull; Session Demo Entry</div>
+        </div>
+      `).join('') + `</div>`;
+    }
+
+    document.getElementById('feedbackForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('fbName').value.trim();
+      const comment = document.getElementById('fbComment').value.trim();
+      const errEl = document.getElementById('fbError');
+      const okEl = document.getElementById('fbSuccess');
+      errEl.classList.add('hidden');
+      okEl.classList.add('hidden');
+
+      if (!name || !comment) {
+        errEl.textContent = 'Please enter your name and feedback comment.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      state.feedbackItems.unshift({
+        name,
+        comment,
+        rating: state.feedbackRating,
+        sentiment: state.feedbackSentiment,
+        time: formatTime(new Date())
+      });
+
+      document.getElementById('fbName').value = '';
+      document.getElementById('fbComment').value = '';
+      okEl.textContent = 'Added to your session feedback dashboard (local demo only).';
+      okEl.classList.remove('hidden');
+      renderFeedbackList();
+    });
+
+    // ---------- Contact Form Validation ----------
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('contactName').value.trim();
+      const email = document.getElementById('contactEmail').value.trim();
+      const message = document.getElementById('contactMessage').value.trim();
+      const status = document.getElementById('contactStatus');
+      status.classList.remove('hidden', 'text-rose-400', 'text-emerald-400');
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!name || !emailValid || message.length < 5) {
+        status.textContent = 'Please provide a valid name, email address, and a message (at least 5 characters).';
+        status.classList.add('text-rose-400');
+        return;
+      }
+
+      status.textContent = 'Message validated! Connect your backend email handler to deliver submissions permanently.';
+      status.classList.add('text-emerald-400');
+      document.getElementById('contactForm').reset();
+    });
+
+    // ---------- Enter / Shift+Enter Key Handling ----------
+    ['mainChatInput', 'drawerChatInput'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.shiftKey) {
+          e.preventDefault();
+          handleSend(id === 'drawerChatInput' ? 'drawer' : 'main');
+        }
+      });
+      el.addEventListener('input', () => {
+        el.style.height = 'auto';
+        el.style.height = Math.min(el.scrollHeight, 140) + 'px';
+      });
+    });
+
+    // ---------- Scroll Reveal Observer ----------
+    function initReveal() {
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+    }
+
+    // ---------- Animated Constellation Particle Canvas ----------
+    function initParticles() {
+      const canvas = document.getElementById('particleCanvas');
+      const ctx = canvas.getContext('2d');
+      let w, h, particles;
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+        const count = Math.min(55, Math.floor((w * h) / 26000));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.8 + 0.7
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(56, 189, 248, 0.55)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const q = particles[j];
+            const dist = Math.hypot(p.x - q.x, p.y - q.y);
+            if (dist < 130) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(q.x, q.y);
+              ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - dist / 130) * 0.22})`;
+              ctx.lineWidth = 0.8;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    }
+
+    // ---------- Complaints & Day-to-Day Status Engine ----------
+    const SLA_DAYS = { High: 3, Moderate: 5, Medium: 5, Low: 7 };
+
+    function analyzeComplaintSeverity(issueText) {
+      const text = (issueText || '').toLowerCase();
+      const highKeywords = [
+        'not working', 'not turning on', 'wont turn on', "won't turn on", 'dead',
+        'switched off', 'switch off', 'turns off', 'turn off', 'shut down', 'shutdown',
+        'not charging', 'burn', 'burning', 'smoke', 'spark', 'fire', 'blast', 'explode',
+        'shock', 'short circuit', 'water', 'liquid', 'cracked', 'broken', 'shattered',
+        'black screen', 'no display', 'motherboard', 'swollen', 'bootloop', 'stuck on logo',
+        'overheating', 'overheat', 'emergency', 'urgent', 'data loss', 'corrupted',
+        'no power', 'bricked', 'blue screen', 'bsod', 'stopped working', 'completely dead'
+      ];
+      const moderateKeywords = [
+        'slow', 'lag', 'lagging', 'hang', 'hanging', 'freeze', 'freezing', 'battery drain',
+        'draining', 'heating', 'hot', 'wifi', 'wi-fi', 'bluetooth', 'disconnect', 'audio',
+        'sound', 'speaker', 'mic', 'microphone', 'camera', 'blur', 'flicker', 'flickering',
+        'glitch', 'crash', 'crashing', 'app', 'network', 'signal', 'charging slow',
+        'keyboard', 'touch', 'touchscreen', 'trackpad', 'button', 'port', 'sync',
+        'pairing', 'noise', 'anc', 'update', 'error', 'restart', 'reboot', 'issue', 'problem'
+      ];
+
+      const matchedHigh = highKeywords.find(k => text.includes(k));
+      if (matchedHigh) {
+        return {
+          priority: 'High',
+          slaDays: 3,
+          reason: `Critical issue detected ("${matchedHigh}") — prioritized for 3-day express resolution.`
+        };
+      }
+      const matchedMod = moderateKeywords.find(k => text.includes(k));
+      if (matchedMod || text.length > 90) {
+        return {
+          priority: 'Moderate',
+          slaDays: 5,
+          reason: matchedMod
+            ? `Functional issue detected ("${matchedMod}") — assigned 5-day standard resolution.`
+            : 'Detailed functional report — assigned 5-day standard resolution.'
+        };
+      }
+      return {
+        priority: 'Low',
+        slaDays: 7,
+        reason: 'General or minor issue — scheduled for 7-day standard resolution.'
+      };
+    }
+
+    function updateAutoPriorityPreview() {
+      const text = document.getElementById('compIssue').value.trim();
+      const badge = document.getElementById('autoPriorityBadge');
+      const reasonEl = document.getElementById('autoPriorityReason');
+
+      if (text.length < 4) {
+        badge.textContent = 'Waiting for issue...';
+        badge.className = 'text-xs font-bold px-3 py-1 rounded-full border border-slate-700 bg-slate-800/80 text-slate-400';
+        reasonEl.textContent = 'Type your problem above — priority & resolution days are calculated automatically.';
+        return;
+      }
+
+      const result = analyzeComplaintSeverity(text);
+      const styles = {
+        High: 'border-rose-400/40 bg-rose-500/20 text-rose-300',
+        Moderate: 'border-sky-400/40 bg-sky-500/20 text-sky-300',
+        Low: 'border-emerald-400/40 bg-emerald-500/20 text-emerald-300'
+      };
+      badge.textContent = `${result.priority} Priority • ${result.slaDays} Days`;
+      badge.className = `text-xs font-bold px-3 py-1 rounded-full border ${styles[result.priority]}`;
+      reasonEl.textContent = result.reason;
+    }
+
+    document.getElementById('compIssue').addEventListener('input', updateAutoPriorityPreview);
+
+    const STAGE_TEMPLATES = {
+      3: [
+        { day: 0, title: 'Complaint Registered', desc: 'Ticket created, priority flagged as High, and logged into IntelliCare Support Queue.' },
+        { day: 1, title: 'AI Diagnostics & Technician Assigned', desc: 'Initial hardware/software root-cause analysis completed and senior engineer assigned.' },
+        { day: 2, title: 'Express Repair & Quality Check', desc: 'Active resolution in progress with full stability and safety diagnostics.' },
+        { day: 3, title: 'Resolved & Ready', desc: 'Issue fully resolved, verified, and closed. Ready for confirmation.' }
+      ],
+      5: [
+        { day: 0, title: 'Complaint Registered', desc: 'Ticket created and logged in IntelliCare AI 3.0 with your device details.' },
+        { day: 1, title: 'AI Triage & Verification', desc: 'Automated diagnostics running to verify warranty, error logs, and issue category.' },
+        { day: 2, title: 'Technician Assigned & Inspection', desc: 'Specialist engineer assigned to inspect the reported hardware/software fault.' },
+        { day: 3, title: 'Repair / Resolution In Progress', desc: 'Applying parts replacement, firmware patch, or corrective technical fix.' },
+        { day: 4, title: 'Final Quality & Stress Testing', desc: 'Running battery, thermal, and reliability tests to ensure the issue will not return.' },
+        { day: 5, title: 'Resolved & Ready', desc: 'Complaint successfully resolved and verified. Ready for customer sign-off.' }
+      ],
+      7: [
+        { day: 0, title: 'Complaint Registered', desc: 'Ticket received and queued in the IntelliCare AI 3.0 support system.' },
+        { day: 1, title: 'Initial Review & Logging', desc: 'Support desk reviewing complaint details and matching known device advisories.' },
+        { day: 2, title: 'AI Diagnostics & Parts Check', desc: 'Checking component availability and running remote diagnostic checklist.' },
+        { day: 3, title: 'Technician Assigned', desc: 'Assigned to a certified electronics technician for detailed inspection.' },
+        { day: 4, title: 'Active Troubleshooting & Repair', desc: 'Working on core fix, component service, or software restoration.' },
+        { day: 5, title: 'Extended Stability Testing', desc: 'Monitoring device performance across multi-hour load and standby cycles.' },
+        { day: 6, title: 'Final QA & Packaging / Report', desc: 'Final quality sign-off and resolution report preparation.' },
+        { day: 7, title: 'Resolved & Ready', desc: 'Complaint completely resolved and closed.' }
+      ]
+    };
+
+    let complaints = [];
+    try {
+      complaints = JSON.parse(localStorage.getItem('ic_complaints_v3') || '[]');
+    } catch (_) {
+      complaints = [];
+    }
+    let selectedComplaintId = complaints.length > 0 ? complaints[0].id : null;
+
+    function saveComplaints() {
+      localStorage.setItem('ic_complaints_v3', JSON.stringify(complaints));
+    }
+
+    function formatShortDate(dateObj) {
+      return dateObj.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function addDays(baseIso, days) {
+      const d = new Date(baseIso);
+      d.setDate(d.getDate() + days);
+      return d;
+    }
+
+    function getComplaintMetrics(c) {
+      const totalDays = c.slaDays || SLA_DAYS[c.priority] || 5;
+      const createdDate = new Date(c.createdAt);
+      const now = new Date();
+      const realElapsed = Math.max(0, Math.floor((now - createdDate) / (1000 * 60 * 60 * 24)));
+      const currentDay = Math.min(totalDays, realElapsed + (c.simulatedDays || 0));
+      const daysRemaining = Math.max(0, totalDays - currentDay);
+      const isResolved = daysRemaining === 0;
+      const progressPct = Math.round((currentDay / totalDays) * 100);
+      const etaDate = addDays(c.createdAt, totalDays);
+      const stages = STAGE_TEMPLATES[totalDays] || STAGE_TEMPLATES[5];
+      const currentStage = stages[Math.min(currentDay, stages.length - 1)];
+      return { totalDays, currentDay, daysRemaining, isResolved, progressPct, etaDate, stages, currentStage };
+    }
+
+    function renderComplaintsUI() {
+      const listEl = document.getElementById('complaintTicketList');
+      const detailEl = document.getElementById('complaintDetailPanel');
+      const countEl = document.getElementById('ticketListCount');
+      const activeEl = document.getElementById('compActiveCount');
+      const resolvedEl = document.getElementById('compResolvedCount');
+
+      let activeCount = 0;
+      let resolvedCount = 0;
+      complaints.forEach(c => {
+        const m = getComplaintMetrics(c);
+        if (m.isResolved) resolvedCount++;
+        else activeCount++;
+      });
+
+      countEl.textContent = complaints.length;
+      activeEl.textContent = activeCount;
+      resolvedEl.textContent = resolvedCount;
+
+      if (complaints.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-10 px-3 text-slate-400">
+            <i data-lucide="inbox" class="w-9 h-9 mx-auto text-slate-600 mb-2.5"></i>
+            <p class="text-xs font-medium text-slate-300">No complaints registered yet</p>
+            <p class="text-[11px] text-slate-500 mt-1">Submit a complaint above to start live day-to-day tracking.</p>
+          </div>
+        `;
+        detailEl.classList.add('justify-center');
+        detailEl.innerHTML = `
+          <div class="text-center py-12 max-w-md mx-auto">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-blue-500/15 border border-sky-400/25 flex items-center justify-center text-sky-400 mb-4">
+              <i data-lucide="radar" class="w-7 h-7"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white">No Active Ticket Selected</h3>
+            <p class="text-sm text-slate-400 mt-2">
+              Register a complaint in the section above to receive a Ticket ID, exact completion date, and live day-by-day status timeline.
+            </p>
+            <a href="#complaints" class="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl neon-btn text-white text-xs font-semibold">
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>
+              Register New Complaint
+            </a>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      if (!selectedComplaintId || !complaints.some(c => c.id === selectedComplaintId)) {
+        selectedComplaintId = complaints[0].id;
+      }
+
+      listEl.innerHTML = complaints.map(c => {
+        const m = getComplaintMetrics(c);
+        const isSelected = c.id === selectedComplaintId;
+        const badgeClass = m.isResolved
+          ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30'
+          : 'bg-sky-500/15 text-sky-300 border-sky-400/30';
+        return `
+          <button onclick="selectComplaint('${c.id}')" class="w-full text-left p-3.5 rounded-2xl border transition ${isSelected ? 'bg-blue-500/15 border-sky-400/50 shadow-lg shadow-blue-500/10' : 'bg-slate-900/60 border-white/10 hover:border-sky-400/30'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-mono text-xs font-bold text-white">${escapeHtml(c.id)}</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${badgeClass}">
+                ${m.isResolved ? 'Resolved' : `${m.daysRemaining}d left`}
+              </span>
+            </div>
+            <div class="text-xs font-semibold text-slate-200 mt-1.5 truncate">${escapeHtml(c.model)} &bull; ${escapeHtml(c.category)}</div>
+            <div class="text-[11px] text-slate-400 mt-1 truncate">${escapeHtml(m.currentStage.title)}</div>
+            <div class="mt-2 h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full ${m.isResolved ? 'bg-emerald-400' : 'bg-gradient-to-r from-blue-500 to-cyan-400'}" style="width: ${m.progressPct}%"></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const c = complaints.find(item => item.id === selectedComplaintId);
+      const m = getComplaintMetrics(c);
+      const priorityColors = {
+        High: 'bg-rose-500/15 text-rose-300 border-rose-400/30',
+        Moderate: 'bg-sky-500/15 text-sky-300 border-sky-400/30',
+        Medium: 'bg-sky-500/15 text-sky-300 border-sky-400/30',
+        Low: 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30'
+      };
+
+      detailEl.classList.remove('justify-center');
+      detailEl.innerHTML = `
+        <div class="space-y-6">
+          <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-white/10">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-base font-bold text-sky-300">${escapeHtml(c.id)}</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${priorityColors[c.priority] || priorityColors.Medium}">${escapeHtml(c.priority)} Priority</span>
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${m.isResolved ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/35' : 'bg-amber-500/15 text-amber-300 border-amber-400/30'}">
+                  ${m.isResolved ? 'Completed & Resolved' : 'In Progress'}
+                </span>
+              </div>
+              <h3 class="font-display text-xl font-bold text-white mt-2">${escapeHtml(c.model)} <span class="text-slate-400 font-normal text-sm">(${escapeHtml(c.category)})</span></h3>
+              <p class="text-xs text-slate-400 mt-1">Filed by <strong class="text-slate-200">${escapeHtml(c.name)}</strong> (${escapeHtml(c.contact)}) on ${formatShortDate(new Date(c.createdAt))}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="advanceComplaintDay('${c.id}')" ${m.isResolved ? 'disabled' : ''} class="px-3 py-1.5 rounded-xl bg-sky-500/20 hover:bg-sky-500/35 disabled:opacity-40 disabled:cursor-not-allowed border border-sky-400/35 text-xs font-semibold text-sky-200 inline-flex items-center gap-1.5 transition" title="Preview next day status update">
+                <i data-lucide="fast-forward" class="w-3.5 h-3.5"></i>
+                +1 Day (Next Day)
+              </button>
+              ${(c.simulatedDays || 0) > 0 ? `
+                <button onclick="resetComplaintDay('${c.id}')" class="px-3 py-1.5 rounded-xl glass hover:border-slate-500 text-xs text-slate-300 hover:text-white transition" title="Reset simulated days">
+                  Reset Day
+                </button>
+              ` : ''}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-4">
+              <div class="text-[11px] text-slate-400 uppercase tracking-wider">Current Progress</div>
+              <div class="font-display text-2xl font-bold text-white mt-1">Day ${m.currentDay} <span class="text-sm font-normal text-slate-400">of ${m.totalDays}</span></div>
+              <div class="text-[11px] text-sky-400 mt-1">${m.progressPct}% Complete</div>
+            </div>
+            <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-4">
+              <div class="text-[11px] text-slate-400 uppercase tracking-wider">Days Remaining</div>
+              <div class="font-display text-2xl font-bold ${m.isResolved ? 'text-emerald-400' : 'text-amber-300'} mt-1">
+                ${m.isResolved ? '0 Days' : `${m.daysRemaining} ${m.daysRemaining === 1 ? 'Day' : 'Days'}`}
+              </div>
+              <div class="text-[11px] text-slate-400 mt-1">${m.isResolved ? 'Resolution completed' : 'Until target completion'}</div>
+            </div>
+            <div class="rounded-2xl bg-slate-900/75 border border-white/10 p-4">
+              <div class="text-[11px] text-slate-400 uppercase tracking-wider">Estimated Completion</div>
+              <div class="font-display text-xl font-bold text-purple-300 mt-1">${formatShortDate(m.etaDate)}</div>
+              <div class="text-[11px] text-slate-400 mt-1">${m.totalDays}-Day SLA Guarantee</div>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <span class="text-slate-300 font-medium">Live Resolution Progress</span>
+              <span class="font-mono text-sky-300 font-bold">${m.progressPct}%</span>
+            </div>
+            <div class="h-2.5 w-full rounded-full bg-slate-900 border border-white/10 overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500 ${m.isResolved ? 'bg-gradient-to-r from-emerald-500 to-teal-400' : 'bg-gradient-to-r from-blue-600 via-sky-400 to-purple-500'}" style="width: ${m.progressPct}%"></div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-4 border ${m.isResolved ? 'bg-emerald-500/10 border-emerald-400/30' : 'bg-blue-500/10 border-sky-400/30'}">
+            <div class="flex items-center gap-2 text-xs font-bold ${m.isResolved ? 'text-emerald-300' : 'text-sky-300'} uppercase tracking-wider">
+              <i data-lucide="${m.isResolved ? 'check-circle-2' : 'activity'}" class="w-4 h-4"></i>
+              ${m.isResolved ? 'Final Resolution Status' : `Happening Now (Day ${m.currentDay} Update)`}
+            </div>
+            <div class="font-display text-base font-bold text-white mt-1.5">${escapeHtml(m.currentStage.title)}</div>
+            <p class="text-xs text-slate-300 mt-1 leading-relaxed">${escapeHtml(m.currentStage.desc)}</p>
+            <div class="mt-3 pt-2.5 border-t border-white/10 text-xs text-slate-400">
+              <strong class="text-slate-300">Reported Issue:</strong> ${escapeHtml(c.issue)}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Day-to-Day Schedule &amp; Dates</h4>
+            <div class="space-y-2.5">
+              ${m.stages.map(st => {
+                const stDate = formatShortDate(addDays(c.createdAt, st.day));
+                const isDone = st.day < m.currentDay || (m.isResolved && st.day === m.currentDay);
+                const isCurrent = !m.isResolved && st.day === m.currentDay;
+                return `
+                  <div class="flex items-start gap-3 p-3 rounded-xl border transition ${isCurrent ? 'bg-blue-500/15 border-sky-400/45' : isDone ? 'bg-emerald-500/5 border-emerald-400/20' : 'bg-slate-900/40 border-white/5 opacity-70'}">
+                    <div class="mt-0.5 shrink-0">
+                      ${isDone
+                        ? '<div class="w-6 h-6 rounded-full bg-emerald-500/25 text-emerald-300 flex items-center justify-center"><i data-lucide="check" class="w-3.5 h-3.5"></i></div>'
+                        : isCurrent
+                        ? '<div class="w-6 h-6 rounded-full bg-sky-500/25 text-sky-300 flex items-center justify-center"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-ping"></span></div>'
+                        : '<div class="w-6 h-6 rounded-full bg-slate-800 text-slate-500 flex items-center justify-center text-[10px] font-bold">D' + st.day + '</div>'
+                      }
+                    </div>
+                    <div class="flex-1 min-w-0">
+                      <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold ${isCurrent ? 'text-sky-300' : isDone ? 'text-emerald-300' : 'text-slate-300'}">
+                          Day ${st.day}: ${escapeHtml(st.title)}
+                          ${isCurrent ? '<span class="ml-1.5 text-[10px] px-1.5 py-0.5 rounded bg-sky-500/25 text-sky-200">TODAY</span>' : ''}
+                        </span>
+                        <span class="text-[11px] font-mono text-slate-400">${stDate}</span>
+                      </div>
+                      <p class="text-[11px] text-slate-400 mt-0.5">${escapeHtml(st.desc)}</p>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-white/10">
+            <button onclick="askAiAboutComplaint('${c.id}')" class="px-4 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/35 border border-purple-400/35 text-purple-200 text-xs font-semibold inline-flex items-center gap-1.5 transition">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              Ask AI for Quick Fix
+            </button>
+            <button onclick="deleteComplaint('${c.id}')" class="px-3.5 py-2 rounded-xl glass hover:border-rose-400/40 text-xs text-slate-400 hover:text-rose-300 inline-flex items-center gap-1.5 transition">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              Remove Ticket
+            </button>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+      renderHistoryUI();
+    }
+
+    function selectComplaint(id) {
+      selectedComplaintId = id;
+      renderComplaintsUI();
+    }
+
+    function advanceComplaintDay(id) {
+      const c = complaints.find(item => item.id === id);
+      if (!c) return;
+      const m = getComplaintMetrics(c);
+      if (m.isResolved) return;
+      c.simulatedDays = (c.simulatedDays || 0) + 1;
+      saveComplaints();
+      renderComplaintsUI();
+      const updated = getComplaintMetrics(c);
+      showToast(updated.isResolved ? `Ticket ${c.id} is now Resolved!` : `Updated to Day ${updated.currentDay}: ${updated.currentStage.title}`);
+    }
+
+    function resetComplaintDay(id) {
+      const c = complaints.find(item => item.id === id);
+      if (!c) return;
+      c.simulatedDays = 0;
+      saveComplaints();
+      renderComplaintsUI();
+      showToast(`Reset ${c.id} back to real calendar day.`);
+    }
+
+    function deleteComplaint(id) {
+      complaints = complaints.filter(c => c.id !== id);
+      if (selectedComplaintId === id) {
+        selectedComplaintId = complaints.length > 0 ? complaints[0].id : null;
+      }
+      saveComplaints();
+      renderComplaintsUI();
+      showToast('Complaint ticket removed.');
+    }
+
+    function askAiAboutComplaint(id) {
+      const c = complaints.find(item => item.id === id);
+      if (!c) return;
+      askAboutCategory(c.category);
+      const input = document.getElementById('mainChatInput');
+      input.value = `My ${c.model} (${c.category}) has this issue: ${c.issue}. Please give me step-by-step troubleshooting while my complaint ${c.id} is being processed.`;
+      input.focus();
+    }
+
+    function trackLatestComplaint() {
+      document.getElementById('complaint-status').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    document.getElementById('complaintForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const name = document.getElementById('compName').value.trim();
+      const contact = document.getElementById('compContact').value.trim();
+      const category = document.getElementById('compCategory').value;
+      const model = document.getElementById('compModel').value.trim();
+      const issue = document.getElementById('compIssue').value.trim();
+
+      const errEl = document.getElementById('compError');
+      const okBox = document.getElementById('compSuccessBox');
+      errEl.classList.add('hidden');
+      okBox.classList.add('hidden');
+
+      if (!name || !contact || !model || issue.length < 5) {
+        errEl.textContent = 'Please fill in your name, phone/email, device model, and a clear issue description.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+
+      const severity = analyzeComplaintSeverity(issue);
+      const priority = severity.priority;
+      const slaDays = severity.slaDays;
+      const ticketId = 'IC-2026-' + Math.floor(1000 + Math.random() * 9000);
+      const nowIso = new Date().toISOString();
+      const etaDate = formatShortDate(addDays(nowIso, slaDays));
+
+      const newTicket = {
+        id: ticketId,
+        name,
+        contact,
+        category,
+        model,
+        priority,
+        slaDays,
+        issue,
+        createdAt: nowIso,
+        simulatedDays: 0
+      };
+
+      complaints.unshift(newTicket);
+      selectedComplaintId = ticketId;
+      saveComplaints();
+      renderComplaintsUI();
+
+      document.getElementById('compCreatedId').textContent = ticketId;
+      document.getElementById('compCreatedEta').textContent = `AI Auto-Assigned: ${priority} Priority (${slaDays} days — estimated completion by ${etaDate}). Day-to-day tracking is now live below.`;
+      okBox.classList.remove('hidden');
+      document.getElementById('complaintForm').reset();
+      updateAutoPriorityPreview();
+      showToast(`Ticket ${ticketId} created (${priority} Priority • ${slaDays} Days)!`);
+    });
+
+    document.getElementById('ticketSearchForm').addEventListener('submit', e => {
+      e.preventDefault();
+      const query = document.getElementById('ticketSearchInput').value.trim().toUpperCase();
+      if (!query) return;
+      const found = complaints.find(c => c.id.toUpperCase() === query || c.id.toUpperCase().includes(query));
+      if (found) {
+        selectedComplaintId = found.id;
+        renderComplaintsUI();
+        showToast(`Loaded status for ${found.id}`);
+      } else {
+        showToast(`No complaint found matching "${query}".`);
+      }
+    });
+
+    // ---------- Persistent History Log (AI Questions + Complaints) ----------
+    let chatHistoryLog = [];
+    try {
+      chatHistoryLog = JSON.parse(localStorage.getItem('ic_chat_history_v3') || '[]');
+    } catch (_) {
+      chatHistoryLog = [];
+    }
+    let activeHistoryTab = 'all';
+
+    function recordChatHistoryEntry(question, answer, category) {
+      chatHistoryLog.unshift({
+        id: 'hist-' + Date.now(),
+        question,
+        answer,
+        category: category || 'General Tech',
+        timestamp: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+      });
+      if (chatHistoryLog.length > 50) chatHistoryLog = chatHistoryLog.slice(0, 50);
+      localStorage.setItem('ic_chat_history_v3', JSON.stringify(chatHistoryLog));
+      renderHistoryUI();
+      renderCreditsUI();
+    }
+
+    function clearChatHistoryLog() {
+      chatHistoryLog = [];
+      localStorage.setItem('ic_chat_history_v3', '[]');
+      renderHistoryUI();
+      showToast('AI Question History cleared.');
+    }
+
+    function askAgainFromHistory(id) {
+      const entry = chatHistoryLog.find(h => h.id === id);
+      if (!entry) return;
+      document.getElementById('ai-assistant').scrollIntoView({ behavior: 'smooth' });
+      const input = document.getElementById('mainChatInput');
+      input.value = entry.question;
+      setTimeout(() => {
+        input.focus();
+        handleSend('main');
+      }, 350);
+    }
+
+    function switchHistoryTab(tab) {
+      activeHistoryTab = tab;
+      const btnAll = document.getElementById('histTabAll');
+      const btnChat = document.getElementById('histTabChat');
+      const btnComp = document.getElementById('histTabComp');
+      const chatCard = document.getElementById('historyChatCard');
+      const compCard = document.getElementById('historyComplaintsCard');
+      const grid = document.getElementById('historyGrid');
+
+      const activeCls = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 text-white transition';
+      const idleCls = 'px-3.5 py-1.5 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition';
+
+      btnAll.className = tab === 'all' ? activeCls : idleCls;
+      btnChat.className = tab === 'chat' ? activeCls : idleCls;
+      btnComp.className = tab === 'complaints' ? activeCls : idleCls;
+
+      if (tab === 'all') {
+        chatCard.classList.remove('hidden');
+        compCard.classList.remove('hidden');
+        grid.className = 'grid lg:grid-cols-2 gap-6 reveal visible';
+      } else if (tab === 'chat') {
+        chatCard.classList.remove('hidden');
+        compCard.classList.add('hidden');
+        grid.className = 'grid grid-cols-1 gap-6 reveal visible';
+      } else {
+        chatCard.classList.add('hidden');
+        compCard.classList.remove('hidden');
+        grid.className = 'grid grid-cols-1 gap-6 reveal visible';
+      }
+    }
+
+    function renderHistoryUI() {
+      const chatList = document.getElementById('historyChatList');
+      const compList = document.getElementById('historyComplaintsList');
+      const chatCountEl = document.getElementById('histChatCount');
+      const compCountEl = document.getElementById('histCompCount');
+
+      if (chatCountEl) chatCountEl.textContent = chatHistoryLog.length;
+      if (compCountEl) compCountEl.textContent = complaints.length;
+
+      if (chatList) {
+        if (chatHistoryLog.length === 0) {
+          chatList.innerHTML = `
+            <div class="text-center py-10 text-slate-400">
+              <i data-lucide="history" class="w-9 h-9 mx-auto text-slate-600 mb-2.5"></i>
+              <p class="text-xs font-medium text-slate-300">No AI questions asked yet</p>
+              <p class="text-[11px] text-slate-500 mt-1">Every question you ask the AI Assistant will appear here automatically.</p>
+            </div>
+          `;
+        } else {
+          chatList.innerHTML = chatHistoryLog.map(h => `
+            <div class="p-3.5 rounded-2xl bg-slate-900/65 border border-white/10 space-y-2">
+              <div class="flex items-center justify-between gap-2 text-[10px]">
+                <span class="px-2 py-0.5 rounded-full bg-blue-500/15 text-sky-300 border border-sky-400/25 font-semibold">${escapeHtml(h.category)}</span>
+                <span class="text-slate-500">${escapeHtml(h.timestamp)}</span>
+              </div>
+              <div class="text-xs font-bold text-white">Q: ${escapeHtml(h.question)}</div>
+              <div class="text-[11px] text-slate-400 line-clamp-3 leading-relaxed">${escapeHtml(h.answer.slice(0, 220))}${h.answer.length > 220 ? '...' : ''}</div>
+              <div class="pt-1 flex justify-end">
+                <button onclick="askAgainFromHistory('${h.id}')" class="text-[11px] text-sky-300 hover:text-white font-semibold inline-flex items-center gap-1 transition">
+                  <i data-lucide="rotate-cw" class="w-3 h-3"></i>
+                  Ask Again
+                </button>
+              </div>
+            </div>
+          `).join('');
+        }
+      }
+
+      if (compList) {
+        if (complaints.length === 0) {
+          compList.innerHTML = `
+            <div class="text-center py-10 text-slate-400">
+              <i data-lucide="clipboard-x" class="w-9 h-9 mx-auto text-slate-600 mb-2.5"></i>
+              <p class="text-xs font-medium text-slate-300">No complaints submitted yet</p>
+              <p class="text-[11px] text-slate-500 mt-1">Complaints you submit will be archived here with their status &amp; dates.</p>
+            </div>
+          `;
+        } else {
+          compList.innerHTML = complaints.map(c => {
+            const m = getComplaintMetrics(c);
+            return `
+              <div class="p-3.5 rounded-2xl bg-slate-900/65 border border-white/10 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-bold text-sky-300">${escapeHtml(c.id)}</span>
+                  <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full border ${m.isResolved ? 'bg-emerald-500/15 text-emerald-300 border-emerald-400/30' : 'bg-amber-500/15 text-amber-300 border-amber-400/30'}">
+                    ${m.isResolved ? 'Resolved' : `${m.daysRemaining}d left • ${escapeHtml(c.priority)}`}
+                  </span>
+                </div>
+                <div class="text-xs font-bold text-white">${escapeHtml(c.model)} <span class="text-slate-400 font-normal">(${escapeHtml(c.category)})</span></div>
+                <div class="text-[11px] text-slate-400">${escapeHtml(c.issue)}</div>
+                <div class="flex items-center justify-between pt-1 text-[11px] text-slate-500 border-t border-white/5">
+                  <span>ETA: ${formatShortDate(m.etaDate)}</span>
+                  <button onclick="selectComplaint('${c.id}'); document.getElementById('complaint-status').scrollIntoView({ behavior: 'smooth' });" class="text-sky-300 hover:text-white font-semibold">
+                    Track Status &rarr;
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
+      }
+      lucide.createIcons();
+    }
+
+    // ---------- Voice Note Input (Telugu, Hindi, English via Web Speech API) ----------
+    let currentVoiceLang = localStorage.getItem('ic_voice_lang') || 'te-IN';
+    let speechRecognition = null;
+    let isListening = false;
+    let activeVoiceSource = 'main';
+
+    function syncVoiceLang(lang) {
+      currentVoiceLang = lang;
+      localStorage.setItem('ic_voice_lang', lang);
+      const sel1 = document.getElementById('voiceLangSelect');
+      const sel2 = document.getElementById('drawerVoiceLangSelect');
+      if (sel1) sel1.value = lang;
+      if (sel2) sel2.value = lang;
+      const names = { 'en-IN': 'English', 'te-IN': 'తెలుగు (Telugu)', 'hi-IN': 'हिन्दी (Hindi)' };
+      showToast(`Voice Language: ${names[lang] || lang}`);
+    }
+
+    function setVoiceUiState(listening, source, statusText) {
+      isListening = listening;
+      const mainBtn = document.getElementById('mainMicBtn');
+      const drawerBtn = document.getElementById('drawerMicBtn');
+      const mainStatus = document.getElementById('mainVoiceStatus');
+      const mainStatusText = document.getElementById('mainVoiceStatusText');
+      const drawerStatus = document.getElementById('drawerVoiceStatus');
+
+      const activeBtnCls = 'bg-rose-500/25 border-rose-400 text-rose-300 animate-pulse';
+      const idleBtnCls = 'glass border-sky-400/35 text-sky-300';
+
+      if (mainBtn) {
+        mainBtn.className = `h-11 w-11 rounded-2xl border hover:text-white inline-flex items-center justify-center shrink-0 transition ${listening && source === 'main' ? activeBtnCls : idleBtnCls}`;
+      }
+      if (drawerBtn) {
+        drawerBtn.className = `h-10 w-10 rounded-xl border hover:text-white inline-flex items-center justify-center shrink-0 transition ${listening && source === 'drawer' ? activeBtnCls : idleBtnCls}`;
+      }
+
+      if (mainStatus) {
+        if (listening && source === 'main') {
+          mainStatus.classList.remove('hidden');
+          mainStatus.classList.add('inline-flex');
+          if (mainStatusText) mainStatusText.textContent = statusText || 'Listening...';
+        } else {
+          mainStatus.classList.add('hidden');
+          mainStatus.classList.remove('inline-flex');
+        }
+      }
+      if (drawerStatus) {
+        if (listening && source === 'drawer') {
+          drawerStatus.classList.remove('hidden');
+          drawerStatus.textContent = statusText || 'Listening...';
+        } else {
+          drawerStatus.classList.add('hidden');
+        }
+      }
+    }
+
+    function toggleVoiceInput(source) {
+      if (getCreditsState().remaining <= 0) {
+        showToast('Daily AI credit limit reached (0 / 10). Voice chat is paused until tomorrow.');
+        return;
+      }
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast('Voice input is not supported in this browser. Please use Google Chrome or Microsoft Edge.');
+        return;
+      }
+
+      if (isListening && speechRecognition) {
+        speechRecognition.stop();
+        setVoiceUiState(false, source);
+        return;
+      }
+
+      activeVoiceSource = source;
+      const inputEl = document.getElementById(source === 'drawer' ? 'drawerChatInput' : 'mainChatInput');
+      const langNames = { 'en-IN': 'English', 'te-IN': 'తెలుగు', 'hi-IN': 'हिन्दी' };
+
+      speechRecognition = new SpeechRec();
+      speechRecognition.lang = currentVoiceLang;
+      speechRecognition.interimResults = true;
+      speechRecognition.continuous = false;
+
+      let finalTranscript = '';
+
+      speechRecognition.onstart = () => {
+        setVoiceUiState(true, source, `Listening (${langNames[currentVoiceLang] || currentVoiceLang})...`);
+      };
+
+      speechRecognition.onresult = event => {
+        let interim = '';
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          const t = event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += t + ' ';
+          } else {
+            interim += t;
+          }
+        }
+        const combined = (finalTranscript + interim).trim();
+        if (combined) {
+          inputEl.value = combined;
+          inputEl.style.height = 'auto';
+          inputEl.style.height = Math.min(inputEl.scrollHeight, 140) + 'px';
+        }
+      };
+
+      speechRecognition.onerror = event => {
+        setVoiceUiState(false, source);
+        if (event.error === 'not-allowed') {
+          showToast('Microphone permission denied. Please allow mic access in your browser.');
+        } else if (event.error !== 'no-speech') {
+          showToast(`Voice error: ${event.error}`);
+        }
+      };
+
+      speechRecognition.onend = () => {
+        setVoiceUiState(false, source);
+        const spokenText = inputEl.value.trim();
+        if (spokenText && !state.isLoading) {
+          handleSend(source);
+        }
+      };
+
+      try {
+        speechRecognition.start();
+      } catch (e) {
+        setVoiceUiState(false, source);
+        showToast('Could not start microphone. Please try again.');
+      }
+    }
+
+    // ---------- Boot ----------
+    renderProducts();
+    renderFeatures();
+    renderStars();
+    renderChat();
+    renderComplaintsUI();
+    renderCreditsUI();
+    updateHindsightBadge();
+    applyUiPrefs();
+    renderProfileUI();
+    renderHistoryUI();
+    const s1 = document.getElementById('voiceLangSelect');
+    const s2 = document.getElementById('drawerVoiceLangSelect');
+    if (s1) s1.value = currentVoiceLang;
+    if (s2) s2.value = currentVoiceLang;
+    initReveal();
+    initParticles();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
